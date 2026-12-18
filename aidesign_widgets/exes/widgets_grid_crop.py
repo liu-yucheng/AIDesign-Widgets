@@ -1,9 +1,7 @@
-""""widgets grid-crop" command executable."""
+""" "widgets grid-crop" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import datetime
@@ -11,12 +9,11 @@ import os
 import sys
 import traceback
 import typing
-
 from os import path as ospath
+
 from PIL import Image as pil_image
 
-from aidesign_widgets.libs import defaults
-from aidesign_widgets.libs import utils
+from aidesign_widgets.libs import defaults, utils
 
 # Aliases
 
@@ -48,7 +45,7 @@ _TimedInput = utils.TimedInput
 brief_usage = "widgets grid-crop"
 """Brief usage."""
 
-usage = fr"""
+usage = rf"""
 
 Usage: {brief_usage}
 Help: widgets help
@@ -59,7 +56,7 @@ Help: widgets help
 timeout = float(10)
 """Timeout in seconds."""
 
-info = fr"""
+info = rf"""
 
 "{brief_usage}" command config:
 {{}}
@@ -70,38 +67,38 @@ Do you want to continue? [ Y (Yes) | n (no) ]: < default: Yes, timeout: {timeout
 """.strip()
 """Primary info to display."""
 
-will_start_info = fr"""
+will_start_info = r"""
 
 Will start cropping
----- The following will be logged to {{}} ----
+---- The following will be logged to {} ----
 
 """.strip()
 """Info to display before cropping starts."""
 
-stopped_info = fr"""
+stopped_info = r"""
 
----- The above has been logged to {{}} ----
+---- The above has been logged to {} ----
 Cropping stopped
 
 """.strip()
 """Info to display after cropping stops."""
 
-completed_info = fr"""
+completed_info = r"""
 
----- The above has been logged to {{}} ----
+---- The above has been logged to {} ----
 Cropping completed
 
 """.strip()
 """Info to display after cropping completes."""
 
-aborted_info = fr"""
+aborted_info = r"""
 
 Aborted the image cropping process
 
 """.strip()
 """Info to display when the user aborts the cropping process."""
 
-too_many_args_info = fr"""
+too_many_args_info = rf"""
 
 "{brief_usage}" gets too many arguments
 Expects 0 arguments; Gets {{}} arguments
@@ -119,6 +116,7 @@ log_loc = None
 
 
 def _parse_image_loc(config):
+    """Parse the image location."""
     config: dict = config
 
     image_loc = config["image_location"]
@@ -132,6 +130,7 @@ def _parse_image_loc(config):
 
 
 def _parse_out_path(config):
+    """Parse the output path."""
     config: dict = config
 
     out_path = config["output_path"]
@@ -145,6 +144,7 @@ def _parse_out_path(config):
 
 
 def _parse_save_flips(config):
+    """Parse the save flips."""
     config: dict = config
 
     save_flips_key = "save_flips"
@@ -160,6 +160,7 @@ def _parse_save_flips(config):
 
 
 def _parse_save_rots(config):
+    """Parse the save rotations."""
     config: dict = config
 
     save_rots_key = "save_rotations"
@@ -175,6 +176,7 @@ def _parse_save_rots(config):
 
 
 def _parse_crop_res(config):
+    """Parse the crop resolution."""
     config: dict = config
 
     crop_res = config["crop_resolution"]
@@ -194,6 +196,7 @@ def _parse_crop_res(config):
 
 
 def _parse_resize_res(config):
+    """Parse the resize resolution."""
     config: dict = config
 
     resize_res = config["resize_resolution"]
@@ -214,6 +217,7 @@ def _parse_resize_res(config):
 
 
 def _parse_crop_quality(config):
+    """Parse the crop quality."""
     config: dict = config
 
     crop_quality_key = "crop_quality"
@@ -230,6 +234,7 @@ def _parse_crop_quality(config):
 
 
 def _parse_start_pos(config, key):
+    """Parse the start position."""
     config: dict = config
     key = str(key)
 
@@ -248,14 +253,17 @@ def _parse_start_pos(config, key):
 
 
 def _parse_start_pos_x(config):
+    """Parse the start position x."""
     return _parse_start_pos(config, "start_position_x")
 
 
 def _parse_start_pos_y(config):
+    """Parse the start position y."""
     return _parse_start_pos(config, "start_position_y")
 
 
 def _parse_max_crop_count(config, key):
+    """Parse the max crop count."""
     config: dict = config
     key = str(key)
 
@@ -274,14 +282,17 @@ def _parse_max_crop_count(config, key):
 
 
 def _parse_max_crop_count_x(config):
+    """Parse the max crop count x."""
     return _parse_max_crop_count(config, "max_crop_count_x")
 
 
 def _parse_max_crop_count_y(config):
+    """Parse the max crop count y."""
     return _parse_max_crop_count(config, "max_crop_count_y")
 
 
 def _find_crop_name(image_name, pos_x, pos_y, crop_res, resize_res, flip, rot):
+    """Find the crop name."""
     image_name = str(image_name)
     pos_x = int(pos_x)
     pos_y = int(pos_y)
@@ -330,13 +341,11 @@ def _find_crop_name(image_name, pos_x, pos_y, crop_res, resize_res, flip, rot):
 
 
 def _prep_and_crop(logs):
+    """Prepare the and crop."""
     global config_loc
     logs: list[_IO] = logs
 
-    info = str(
-        "Started preparation\n"
-        "-"
-    )
+    info = str("Started preparation\n-")
 
     _logln(logs, info)
 
@@ -402,17 +411,11 @@ def _prep_and_crop(logs):
     # Ensure output folder
     _makedirs(out_path, exist_ok=True)
 
-    info = str(
-        "-\n"
-        "Completed preparation"
-    )
+    info = str("-\nCompleted preparation")
 
     _logln(logs, info)
 
-    info = str(
-        "Started grid cropping\n"
-        "-"
-    )
+    info = str("Started grid cropping\n-")
 
     _logln(logs, info)
 
@@ -473,10 +476,7 @@ def _prep_and_crop(logs):
     if need_final_prog:
         _logln(logs, f"Saved {total_count} cropped images")
 
-    info = str(
-        "-\n"
-        "Completed grid cropping"
-    )
+    info = str("-\nCompleted grid cropping")
 
     _logln(logs, info)
     _flush_logs(logs)
@@ -491,10 +491,7 @@ def start_cropping():
     all_logs = [_stdout, log_file]
     err_logs = [_stderr, log_file]
 
-    info = str(
-        "AIDesign-Widgets grid cropping\n"
-        "-"
-    )
+    info = str("AIDesign-Widgets grid cropping\n-")
 
     _logln(all_logs, info)
 
@@ -505,11 +502,7 @@ def start_cropping():
         end_time = _now()
         exe_time = end_time - start_time
 
-        info = str(
-            f"-\n"
-            f"Execution stopped after: {exe_time} (days, hours: minutes: seconds)\n"
-            f"-"
-        )
+        info = str(f"-\nExecution stopped after: {exe_time} (days, hours: minutes: seconds)\n-")
 
         _logln(all_logs, info)
         log_file.close()
@@ -519,11 +512,7 @@ def start_cropping():
     end_time = _now()
     exe_time = end_time - start_time
 
-    info = str(
-        f"-\n"
-        f"Execution time: {exe_time} (days, hours: minutes: seconds)\n"
-        f"-"
-    )
+    info = str(f"-\nExecution time: {exe_time} (days, hours: minutes: seconds)\n-")
 
     _logln(all_logs, info)
     log_file.close()
