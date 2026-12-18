@@ -1,9 +1,7 @@
-""""widgets" command executable."""
+""" "widgets" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import sys
@@ -22,7 +20,7 @@ _stderr = sys.stderr
 brief_usage = "widgets <command> ..."
 """Brief usage."""
 
-usage = fr"""
+usage = rf"""
 
 Usage: {brief_usage}
 Help: widgets help
@@ -30,7 +28,7 @@ Help: widgets help
 """.strip()
 """Usage."""
 
-info = fr"""
+info = rf"""
 
 AIDesign-Widgets (aidesign-widgets) {pack_info.ver}
 {usage}
@@ -38,7 +36,7 @@ AIDesign-Widgets (aidesign-widgets) {pack_info.ver}
 """.strip()
 """Primary info to display."""
 
-unknown_cmd_info = fr"""
+unknown_cmd_info = rf"""
 
 "{brief_usage}" gets an unknown command: {{}}
 {usage}
@@ -46,7 +44,7 @@ unknown_cmd_info = fr"""
 """.strip()
 """Info to display when getting an unknown command."""
 
-unknown_arg_info = fr"""
+unknown_arg_info = rf"""
 
 "{brief_usage}" gets an unknown argument: {{}}
 {usage}
@@ -59,6 +57,7 @@ argv_copy = None
 
 
 def _run_command():
+    """Run the command."""
     global argv_copy
     argv_copy = list(argv_copy)
 
@@ -75,26 +74,32 @@ def _run_command():
         _exit(1)
     elif command == "help":
         from aidesign_widgets.exes import widgets_help
+
         widgets_help.argv_copy = argv_copy
         widgets_help.run()
     elif command == "grid-crop":
         from aidesign_widgets.exes import widgets_grid_crop
+
         widgets_grid_crop.argv_copy = argv_copy
         widgets_grid_crop.run()
     elif command == "rand-crop":
         from aidesign_widgets.exes import widgets_rand_crop
+
         widgets_rand_crop.argv_copy = argv_copy
         widgets_rand_crop.run()
     elif command == "path-name":
         from aidesign_widgets.exes import widgets_path_name
+
         widgets_path_name.argv_copy = argv_copy
         widgets_path_name.run()
     elif command == "info":
         from aidesign_widgets.exes import widgets_info
+
         widgets_info.argv_copy = argv_copy
         widgets_info.run()
     elif command == "bulk-crop":
         from aidesign_widgets.exes import widgets_bulk_crop
+
         widgets_bulk_crop.argv_copy = argv_copy
         widgets_bulk_crop.run()
     else:
@@ -119,5 +124,5 @@ def main():
         _run_command()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

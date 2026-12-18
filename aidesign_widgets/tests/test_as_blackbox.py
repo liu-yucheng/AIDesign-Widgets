@@ -1,9 +1,7 @@
 """Executable that tests the app as a blackbox."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import asyncio
 import json
@@ -14,7 +12,6 @@ import shutil
 import threading
 import typing
 import unittest
-
 from os import path as ospath
 
 # Aliases
@@ -78,6 +75,7 @@ _bulk_crop_config_backup_loc = _join(_test_data_path, "bulk_crop_config_backup.j
 
 
 def _fix_newline_format(instr):
+    """Fix the newline format."""
     instr = str(instr)
 
     result = instr
@@ -87,6 +85,7 @@ def _fix_newline_format(instr):
 
 
 async def _async_run_cmd(cmd, instr=""):
+    """Async the run command."""
     cmd = str(cmd)
     instr = str(instr)
 
@@ -104,6 +103,7 @@ async def _async_run_cmd(cmd, instr=""):
 
 
 def _run_cmd(cmd, instr=""):
+    """Run the command."""
     cmd = str(cmd)
     instr = str(instr)
 
@@ -112,8 +112,10 @@ def _run_cmd(cmd, instr=""):
 
 
 class _FuncThread(_Thread):
+    """Represent a FuncThread class."""
+
     def __init__(self, group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None):
-        """Inits self with the given args.
+        """Initialize the instance with the given arguments.
 
         Args:
             group: Group.
@@ -157,6 +159,7 @@ class _FuncThread(_Thread):
 
 
 def _load_json(from_loc):
+    """Load the json."""
     from_loc = str(from_loc)
 
     file = open(from_loc, "r")
@@ -168,6 +171,7 @@ def _load_json(from_loc):
 
 
 def _save_json(from_dict, to_loc):
+    """Save the json."""
     from_dict = dict(from_dict)
     to_loc = str(to_loc)
 
@@ -177,9 +181,10 @@ def _save_json(from_dict, to_loc):
 
 
 class _TestCmd(_TestCase):
+    """Represent a TestCmd class."""
 
     def __init__(self, methodName=""):
-        """Inits self with the given args.
+        """Initialize the instance with the given arguments.
 
         Args:
             methodName: Method name.
@@ -193,59 +198,57 @@ class _TestCmd(_TestCase):
         _makedirs(_test_data_path, exist_ok=True)
         self._log = open(_log_loc, "a+")
 
-        start_info = str(
-            "\n"
-            "- Test case {}\n"
-            "\n"
-        ).format(type(self).__name__)
+        start_info = str("\n- Test case {}\n\n").format(type(self).__name__)
         self._log.write(start_info)
 
     def tearDown(self):
         """Tears down after the tests."""
         super().tearDown()
-        end_info = str(
-            "\n"
-            "- End of test case {}\n"
-            "\n"
-        ).format(type(self).__name__)
+        end_info = str("\n- End of test case {}\n\n").format(type(self).__name__)
         self._log.write(end_info)
 
         self._log.flush()
         self._log.close()
 
     def _logstr(self, str_to_log):
+        """Logstr the operation."""
         str_to_log = str(str_to_log)
 
         if self._log is not None:
             self._log.write(str_to_log)
 
     def _log_method_start(self, method_name):
+        """Log the method start."""
         method_name = str(method_name)
 
         info = "-- Test method {}\n".format(method_name)
         self._logstr(info)
 
     def _log_method_end(self, method_name):
+        """Log the method end."""
         method_name = str(method_name)
 
         info = "-- End of test method {}\n".format(method_name)
         self._logstr(info)
 
     def _log_cmdout_start(self, cmd, stream_name):
+        """Log the cmdout start."""
         cmd = str(cmd)
         stream_name = str(stream_name)
 
-        info = "--- \"{}\" {}\n".format(cmd, stream_name)
+        info = '--- "{}" {}\n'.format(cmd, stream_name)
         self._logstr(info)
 
     def _log_cmdout_end(self, cmd, stream_name):
+        """Log the cmdout end."""
         cmd = str(cmd)
         stream_name = str(stream_name)
 
-        info = "--- End of \"{}\" {}\n".format(cmd, stream_name)
+        info = '--- End of "{}" {}\n'.format(cmd, stream_name)
         self._logstr(info)
 
     def _log_cmdout(self, cmd, stream_name, out):
+        """Log the cmdout."""
         cmd = str(cmd)
         stream_name = str(stream_name)
         out = str(out)
@@ -258,6 +261,7 @@ class _TestCmd(_TestCase):
         self._log_cmdout_end(cmd, stream_name)
 
     def _backup_cmd_configs(self):
+        """Back up the command configurations."""
         config = _load_json(_grid_crop_config_loc)
         _save_json(config, _grid_crop_config_backup_loc)
         default_config = _load_json(_default_grid_crop_config_loc)
@@ -274,6 +278,7 @@ class _TestCmd(_TestCase):
         _save_json(default_config, _bulk_crop_config_loc)
 
     def _restore_cmd_configs(self):
+        """Restore the command configurations."""
         config_backup = _load_json(_grid_crop_config_backup_loc)
         _save_json(config_backup, _grid_crop_config_loc)
 
@@ -294,8 +299,10 @@ class _TestCmd(_TestCase):
 
 
 class _TestSimpleCmd(_TestCmd):
+    """Represent a TestSimpleCmd class."""
 
     def _test_cmd_norm(self, cmd, instr=""):
+        """Test the command normalize."""
         cmd = str(cmd)
         instr = str(instr)
 
@@ -307,10 +314,10 @@ class _TestSimpleCmd(_TestCmd):
         self._log_cmdout(cmd, "stdout", out)
         self._log_cmdout(cmd, "stderr", err)
 
-        fail_msg = "Running \"{}\" results in a timeout".format(cmd)
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
         self.assertTrue(timed_out is False, fail_msg)
 
-        fail_msg = "Running \"{}\" results in an unexpected exit code: {}".format(cmd, exit_code)
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
         self.assertTrue(exit_code == 0, fail_msg)
 
 
@@ -407,10 +414,10 @@ class TestWidgetsGridCrop(_TestCmd):
         self._log_cmdout(cmd, "stdout", out)
         self._log_cmdout(cmd, "stderr", err)
 
-        fail_msg = "Running \"{}\" results in a timeout".format(cmd)
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
         self.assertTrue(timed_out is False, fail_msg)
 
-        fail_msg = "Running \"{}\" results in an unexpected exit code: {}".format(cmd, exit_code)
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
         self.assertTrue(exit_code == 0, fail_msg)
 
         format_incorrect_info = "results format incorrect"
@@ -419,9 +426,7 @@ class TestWidgetsGridCrop(_TestCmd):
         fail_msg = "{} is not a directory; {}".format(_cropped_path, format_incorrect_info)
         self.assertTrue(isdir, fail_msg)
 
-        regexs = [
-            _re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")
-        ]
+        regexs = [_re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")]
         names = _listdir(_cropped_path)
 
         for name in names:
@@ -485,10 +490,10 @@ class TestWidgetsRandCrop(_TestCmd):
         self._log_cmdout(cmd, "stdout", out)
         self._log_cmdout(cmd, "stderr", err)
 
-        fail_msg = "Running \"{}\" results in a timeout".format(cmd)
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
         self.assertTrue(timed_out is False, fail_msg)
 
-        fail_msg = "Running \"{}\" results in an unexpected exit code: {}".format(cmd, exit_code)
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
         self.assertTrue(exit_code == 0, fail_msg)
 
         format_incorrect_info = "results format incorrect"
@@ -497,9 +502,7 @@ class TestWidgetsRandCrop(_TestCmd):
         fail_msg = "{} is not a directory; {}".format(_cropped_path, format_incorrect_info)
         self.assertTrue(isdir, fail_msg)
 
-        regexs = [
-            _re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")
-        ]
+        regexs = [_re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")]
         names = _listdir(_cropped_path)
 
         for name in names:
@@ -563,10 +566,10 @@ class TestWidgetsBulkCrop(_TestCmd):
         self._log_cmdout(cmd, "stdout", out)
         self._log_cmdout(cmd, "stderr", err)
 
-        fail_msg = "Running \"{}\" results in a timeout".format(cmd)
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
         self.assertTrue(timed_out is False, fail_msg)
 
-        fail_msg = "Running \"{}\" results in an unexpected exit code: {}".format(cmd, exit_code)
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
         self.assertTrue(exit_code == 0, fail_msg)
 
         format_incorrect_info = "results format incorrect"
@@ -575,9 +578,7 @@ class TestWidgetsBulkCrop(_TestCmd):
         fail_msg = "{} is not a directory; {}".format(_bulk_cropped_path, format_incorrect_info)
         self.assertTrue(isdir, fail_msg)
 
-        regexs_depth_1 = [
-            _re_compile(r"GridCrop-.*")
-        ]
+        regexs_depth_1 = [_re_compile(r"GridCrop-.*")]
         regexs_depth_2 = [
             _re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")
         ]
@@ -637,10 +638,10 @@ class TestWidgetsBulkCrop(_TestCmd):
         self._log_cmdout(cmd, "stdout", out)
         self._log_cmdout(cmd, "stderr", err)
 
-        fail_msg = "Running \"{}\" results in a timeout".format(cmd)
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
         self.assertTrue(timed_out is False, fail_msg)
 
-        fail_msg = "Running \"{}\" results in an unexpected exit code: {}".format(cmd, exit_code)
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
         self.assertTrue(exit_code == 0, fail_msg)
 
         format_incorrect_info = "results format incorrect"
@@ -649,9 +650,7 @@ class TestWidgetsBulkCrop(_TestCmd):
         fail_msg = "{} is not a directory; {}".format(_bulk_cropped_path, format_incorrect_info)
         self.assertTrue(isdir, fail_msg)
 
-        regexs_depth_1 = [
-            _re_compile(r"RandCrop-.*")
-        ]
+        regexs_depth_1 = [_re_compile(r"RandCrop-.*")]
         regexs_depth_2 = [
             _re_compile(r".*-At-.*-Crop-.*(-Resize-.*)?(-Flip-(x|y|xy))?(-Rotation-(x|y|xy))?-Time-.*\.jpg")
         ]
