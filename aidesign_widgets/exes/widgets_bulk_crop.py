@@ -1,9 +1,7 @@
-""""widgets bulk-crop" command executable."""
+""" "widgets bulk-crop" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import datetime
@@ -11,12 +9,11 @@ import os
 import sys
 import traceback
 import typing
-
 from os import path as ospath
+
 from PIL import Image as pil_image
 
-from aidesign_widgets.libs import defaults
-from aidesign_widgets.libs import utils
+from aidesign_widgets.libs import defaults, utils
 
 # Aliases
 
@@ -49,7 +46,7 @@ _TimedInput = utils.TimedInput
 brief_usage = "widgets bulk-crop <command> ..."
 """Brief usage."""
 
-usage = fr"""
+usage = rf"""
 
 Usage: {brief_usage}
 Help: widgets help
@@ -62,7 +59,7 @@ timeout = float(30)
 supported_crop_types = ["grid", "rand"]
 """Supported crop types"""
 
-info = fr"""
+info = rf"""
 
 "{brief_usage}", command "{{}}", command config:
 {{}}
@@ -73,38 +70,38 @@ Do you want to continue? [ Y (Yes) | n (no) ]: < default: Yes, timeout: {timeout
 """.strip()
 """Primary info to display."""
 
-will_start_info = fr"""
+will_start_info = r"""
 
 Will start cropping
----- The following will be logged to {{}} ----
+---- The following will be logged to {} ----
 
 """.strip()
 """Info to display before cropping starts."""
 
-stopped_info = fr"""
+stopped_info = r"""
 
----- The above has been logged to {{}} ----
+---- The above has been logged to {} ----
 Cropping stopped
 
 """.strip()
 """Info to display after cropping stops."""
 
-completed_info = fr"""
+completed_info = r"""
 
----- The above has been logged to {{}} ----
+---- The above has been logged to {} ----
 Cropping completed
 
 """.strip()
 """Info to display after cropping completes."""
 
-aborted_info = fr"""
+aborted_info = r"""
 
 Aborted the cropping process
 
 """.strip()
 """Info to display when the user aborts the cropping process."""
 
-too_few_args_info = fr"""
+too_few_args_info = rf"""
 
 "{brief_usage}" gets too few arguments
 Expects 1 arguments; Gets {{}} arguments
@@ -113,7 +110,7 @@ Expects 1 arguments; Gets {{}} arguments
 """.strip()
 """Info to display when the executable gets too few arguments."""
 
-too_many_args_info = fr"""
+too_many_args_info = rf"""
 
 "{brief_usage}" gets too many arguments
 Expects 1 arguments; Gets {{}} arguments
@@ -122,7 +119,7 @@ Expects 1 arguments; Gets {{}} arguments
 """.strip()
 """Info to display when the executable gets too many arguments."""
 
-unknown_crop_type_info = fr"""
+unknown_crop_type_info = rf"""
 
 "{brief_usage}" gets an unknown crop type: "{{}}"
 Supported crop types: {supported_crop_types}
@@ -142,6 +139,7 @@ log_loc = None
 
 
 def _parse_in_path(config):
+    """Parse the input path."""
     config: dict = config
 
     in_path = config["bulk_input_path"]
@@ -152,6 +150,7 @@ def _parse_in_path(config):
 
 
 def _parse_out_path(config):
+    """Parse the output path."""
     config: dict = config
 
     out_path = config["bulk_output_path"]
@@ -162,6 +161,7 @@ def _parse_out_path(config):
 
 
 def _parse_grid_overrides(config):
+    """Parse the grid overrides."""
     config: dict = config
 
     grid_overrides = config["grid_crop_config_overrides"]
@@ -171,6 +171,7 @@ def _parse_grid_overrides(config):
 
 
 def _parse_rand_overrides(config):
+    """Parse the random overrides."""
     config: dict = config
 
     rand_overrides = config["rand_crop_config_overrides"]
@@ -180,6 +181,7 @@ def _parse_rand_overrides(config):
 
 
 def _backup_config(config_loc, backup_loc):
+    """Back up the configuration."""
     config_loc: str = config_loc
     backup_loc: str = backup_loc
 
@@ -188,6 +190,7 @@ def _backup_config(config_loc, backup_loc):
 
 
 def _restore_config(config_loc, backup_loc):
+    """Restore the configuration."""
     config_loc: str = config_loc
     backup_loc: str = backup_loc
 
@@ -197,6 +200,7 @@ def _restore_config(config_loc, backup_loc):
 
 
 def _override_config(config, overrides):
+    """Override the configuration."""
     config: dict = config
     overrides: dict = overrides
 
@@ -207,6 +211,7 @@ def _override_config(config, overrides):
 
 
 def _prep_and_crop(logs):
+    """Prepare the and crop."""
     global crop_type
     global config_loc
     global log_loc
@@ -214,10 +219,7 @@ def _prep_and_crop(logs):
 
     assert crop_type in supported_crop_types
 
-    info = str(
-        "Started preparation\n"
-        "-"
-    )
+    info = str("Started preparation\n-")
 
     _logln(logs, info)
 
@@ -274,12 +276,14 @@ def _prep_and_crop(logs):
 
     if crop_type == "grid":
         from aidesign_widgets.exes import widgets_grid_crop
+
         cmd_config_loc = _join(defaults.app_data_path, defaults.grid_crop_config_name)
         cmd_backup_loc = _join(defaults.bulk_crop_backups_path, defaults.grid_crop_config_name)
         cmd_name = "widgets grid-crop"
         cmd_module = widgets_grid_crop
     else:  # elif crop_type == "rand":
         from aidesign_widgets.exes import widgets_rand_crop
+
         cmd_config_loc = _join(defaults.app_data_path, defaults.rand_crop_config_name)
         cmd_backup_loc = _join(defaults.bulk_crop_backups_path, defaults.rand_crop_config_name)
         cmd_name = "widgets rand-crop"
@@ -288,17 +292,11 @@ def _prep_and_crop(logs):
 
     # End
 
-    info = str(
-        "-\n"
-        "Completed preparation"
-    )
+    info = str("-\nCompleted preparation")
 
     _logln(logs, info)
 
-    info = str(
-        "Started bulk cropping\n"
-        "-"
-    )
+    info = str("Started bulk cropping\n-")
 
     _logln(logs, info)
     in_loc_idx = 0
@@ -326,25 +324,23 @@ def _prep_and_crop(logs):
         cmd_module.config_loc = cmd_config_loc
         cmd_module.log_loc = log_loc
 
-        _logln(logs, f"---- The following will be the output from \"{cmd_name}\" ----")
+        _logln(logs, f'---- The following will be the output from "{cmd_name}" ----')
         cmd_module.start_cropping()
-        _logln(logs, f"---- The above has been the output from \"{cmd_name}\" ----")
+        _logln(logs, f'---- The above has been the output from "{cmd_name}" ----')
 
         _restore_config(cmd_config_loc, cmd_backup_loc)
         _logln(logs, f"- Completed cropping image {in_loc_idx + 1} / {in_locs_len}")
         in_loc_idx += 1
     # end for
 
-    info = str(
-        "-\n"
-        "Completed bulk cropping"
-    )
+    info = str("-\nCompleted bulk cropping")
 
     _logln(logs, info)
     _flush_logs(logs)
 
 
 def _start_cropping():
+    """Start the cropping."""
     global crop_type
     global log_loc
 
@@ -355,10 +351,7 @@ def _start_cropping():
     all_logs = [_stdout, log_file]
     err_logs = [_stderr, log_file]
 
-    info = str(
-        f"AIDesign-Widgets bulk {crop_type} cropping\n"
-        f"-"
-    )
+    info = str(f"AIDesign-Widgets bulk {crop_type} cropping\n-")
 
     _logln(all_logs, info)
 
@@ -369,11 +362,7 @@ def _start_cropping():
         end_time = _now()
         exe_time = end_time - start_time
 
-        info = str(
-            f"-\n"
-            f"Execution stopped after: {exe_time} (days, hours: minutes: seconds)\n"
-            f"-"
-        )
+        info = str(f"-\nExecution stopped after: {exe_time} (days, hours: minutes: seconds)\n-")
 
         _logln(all_logs, info)
         log_file.close()
@@ -383,11 +372,7 @@ def _start_cropping():
     end_time = _now()
     exe_time = end_time - start_time
 
-    info = str(
-        f"-\n"
-        f"Execution time: {exe_time} (days, hours: minutes: seconds)\n"
-        f"-"
-    )
+    info = str(f"-\nExecution time: {exe_time} (days, hours: minutes: seconds)\n-")
 
     _logln(all_logs, info)
     log_file.close()

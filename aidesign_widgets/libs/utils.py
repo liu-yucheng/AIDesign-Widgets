@@ -1,26 +1,21 @@
 """Utilities."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 # TimedInput imports
 
 import asyncio
-import sys
-import threading
 
 # jsonrw imports
-
 import json
 
 # randbool imports
-
 import random
+import sys
+import threading
 
 # batchlog imports
-
 import typing
 
 # TimedInput aliases
@@ -62,10 +57,10 @@ class TimedInput:
     # GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
 
     def __init__(self):
-        """Inits self with the given args."""
+        """Initialize the instance with the given arguments."""
         self._input_str = None
 
-        subproc_code = fr"""
+        subproc_code = r"""
 
 input_str = input()
 print(input_str)
@@ -78,6 +73,7 @@ print(input_str)
         self._subproc = None
 
     async def _async_run_subproc(self):
+        """Async the run subproc."""
         self._subproc = await _create_subprocess_exec(
             _executable, "-c", self._subproc_code, stdin=_stdin, stdout=_PIPE
         )
@@ -86,6 +82,7 @@ print(input_str)
         await self._subproc.wait()
 
     def _take(self):
+        """Take the operation."""
         self._subproc = None
         _run(self._async_run_subproc())
 

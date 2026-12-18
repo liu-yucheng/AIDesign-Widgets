@@ -1,9 +1,7 @@
-""""widgets help" command executable."""
+""" "widgets help" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import pydoc
@@ -22,7 +20,7 @@ _stderr = sys.stderr
 brief_usage = "widgets help"
 """Brief usage."""
 
-usage = fr"""
+usage = rf"""
 
 Usage: {brief_usage}
 Help: widgets help
@@ -30,7 +28,7 @@ Help: widgets help
 """.strip()
 """Usage."""
 
-info = fr"""
+info = r"""
 
 Usage: widgets <command> ...
 ==== Commands ====
@@ -63,7 +61,7 @@ bulk-crop:
 """.strip()
 """Primary info to display."""
 
-too_many_args_info = fr"""
+too_many_args_info = rf"""
 
 "{brief_usage}" gets too many arguments
 Expects 0 arguments; Gets {{}} arguments
