@@ -4,9 +4,6 @@
 !**/.python-version
 
 # Project specific ignored files
-AGENTS.md
-CLAUDE.md
-__styles__/
 **/aidesign_widgets_app_data/
 **/.aidesign_widgets_test_data
 **/.vscode/
