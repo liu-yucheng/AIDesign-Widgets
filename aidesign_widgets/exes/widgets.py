@@ -92,6 +92,11 @@ def _run_command():
 
         widgets_path_name.argv_copy = argv_copy
         widgets_path_name.run()
+    elif command == "texture-dataset":
+        from aidesign_widgets.exes import widgets_texture_dataset
+
+        widgets_texture_dataset.argv_copy = argv_copy
+        widgets_texture_dataset.run()
     elif command == "info":
         from aidesign_widgets.exes import widgets_info
 
