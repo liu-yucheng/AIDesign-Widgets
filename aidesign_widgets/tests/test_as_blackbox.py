@@ -51,11 +51,13 @@ _app_data_path = _join(_repo_path, "aidesign_widgets_app_data")
 _grid_crop_config_loc = _join(_app_data_path, "grid_crop_config.json")
 _rand_crop_config_loc = _join(_app_data_path, "rand_crop_config.json")
 _bulk_crop_config_loc = _join(_app_data_path, "bulk_crop_config.json")
+_texture_dataset_config_loc = _join(_app_data_path, "texture_dataset_config.json")
 
 _default_app_data_path = _join(_default_test_data_path, "app_data")
 _default_grid_crop_config_loc = _join(_default_app_data_path, "grid_crop_config.json")
 _default_rand_crop_config_loc = _join(_default_app_data_path, "rand_crop_config.json")
 _default_bulk_crop_config_loc = _join(_default_app_data_path, "bulk_crop_config.json")
+_default_texture_dataset_config_loc = _join(_default_app_data_path, "texture_dataset_config.json")
 
 _default_to_crop_path = _join(_default_test_data_path, "to_crop")
 _default_to_bulk_crop_path = _join(_default_test_data_path, "to_bulk_crop")
@@ -68,10 +70,12 @@ _to_bulk_crop_path = _join(_test_data_path, "to_bulk_crop")
 
 _cropped_path = _join(_test_data_path, "cropped")
 _bulk_cropped_path = _join(_test_data_path, "bulk_cropped")
+_texture_dataset_path = _join(_test_data_path, "texture_dataset")
 
 _grid_crop_config_backup_loc = _join(_test_data_path, "grid_crop_config_backup.json")
 _rand_crop_config_backup_loc = _join(_test_data_path, "rand_crop_config_backup.json")
 _bulk_crop_config_backup_loc = _join(_test_data_path, "bulk_crop_config_backup.json")
+_texture_dataset_config_backup_loc = _join(_test_data_path, "texture_dataset_config_backup.json")
 
 
 def _fix_newline_format(instr):
@@ -277,6 +281,12 @@ class _TestCmd(_TestCase):
         default_config = _load_json(_default_bulk_crop_config_loc)
         _save_json(default_config, _bulk_crop_config_loc)
 
+        if _exists(_texture_dataset_config_loc):
+            config = _load_json(_texture_dataset_config_loc)
+            _save_json(config, _texture_dataset_config_backup_loc)
+        default_config = _load_json(_default_texture_dataset_config_loc)
+        _save_json(default_config, _texture_dataset_config_loc)
+
     def _restore_cmd_configs(self):
         """Restore the command configurations."""
         config_backup = _load_json(_grid_crop_config_backup_loc)
@@ -296,6 +306,13 @@ class _TestCmd(_TestCase):
 
         if _exists(_bulk_crop_config_backup_loc):
             _remove(_bulk_crop_config_backup_loc)
+
+        if _exists(_texture_dataset_config_backup_loc):
+            config_backup = _load_json(_texture_dataset_config_backup_loc)
+            _save_json(config_backup, _texture_dataset_config_loc)
+            _remove(_texture_dataset_config_backup_loc)
+        elif _exists(_texture_dataset_config_loc):
+            _remove(_texture_dataset_config_loc)
 
 
 class _TestSimpleCmd(_TestCmd):
@@ -692,6 +709,96 @@ class TestWidgetsBulkCrop(_TestCmd):
                 # end for
             # end for
         # end for
+
+        self._log_method_end(method_name)
+
+
+class TestWidgetsTextureDataset(_TestCmd):
+    """Tests for the "widgets texture-dataset" command."""
+
+    def setUp(self):
+        """Sets up before the tests."""
+        super().setUp()
+        self._backup_cmd_configs()
+
+        _rmtree(_texture_dataset_path, ignore_errors=True)
+        _rmtree(_to_crop_path, ignore_errors=True)
+        _copytree(_default_to_crop_path, _to_crop_path)
+
+        config = _load_json(_texture_dataset_config_loc)
+        config["input_folder"] = _to_crop_path
+        config["output_folder"] = _texture_dataset_path
+        _save_json(config, _texture_dataset_config_loc)
+
+    def tearDown(self):
+        """Tears down after the tests."""
+        super().tearDown()
+        self._restore_cmd_configs()
+
+        _rmtree(_texture_dataset_path, ignore_errors=True)
+        _rmtree(_to_crop_path, ignore_errors=True)
+
+    def test_norm(self):
+        """Tests the normal use case."""
+        method_name = self.test_norm.__name__
+        self._log_method_start(method_name)
+
+        cmd = "widgets texture-dataset"
+        instr = "\n"
+        thread = _FuncThread(target=_run_cmd, args=[cmd, instr])
+        thread.start()
+        exit_code, out, err = thread.join(_timeout)
+        timed_out = thread.is_alive()
+
+        self._log_cmdout(cmd, "stdout", out)
+        self._log_cmdout(cmd, "stderr", err)
+
+        fail_msg = 'Running "{}" results in a timeout'.format(cmd)
+        self.assertTrue(timed_out is False, fail_msg)
+
+        fail_msg = 'Running "{}" results in an unexpected exit code: {}'.format(cmd, exit_code)
+        self.assertTrue(exit_code == 0, fail_msg)
+
+        format_incorrect_info = "results format incorrect"
+
+        train_path = _join(_texture_dataset_path, "train", "texture")
+        val_path = _join(_texture_dataset_path, "val", "texture")
+        test_path = _join(_texture_dataset_path, "test", "texture")
+        previews_path = _join(_texture_dataset_path, "previews")
+        manifest_path = _join(_texture_dataset_path, "manifest.json")
+
+        for directory in [train_path, val_path, test_path, previews_path]:
+            isdir = _isdir(directory)
+            fail_msg = "{} is not a directory; {}".format(directory, format_incorrect_info)
+            self.assertTrue(isdir, fail_msg)
+
+        train_regex = _re_compile(r".*_s(2|4)_b\d{2}_\d{3}_a[0-7]\.png")
+        held_out_regex = _re_compile(r".*_s(2|4)_b\d{2}_\d{3}\.png")
+
+        for directory, regex in [(train_path, train_regex), (val_path, held_out_regex), (test_path, held_out_regex)]:
+            names = _listdir(directory)
+            fail_msg = "No generated files found in {}".format(directory)
+            self.assertTrue(len(names) > 0, fail_msg)
+            for name in names:
+                matched = bool(regex.match(name))
+                fail_msg = "File name {} in {} does not match pattern {}; {}".format(
+                    name, directory, str(regex), format_incorrect_info
+                )
+                self.assertTrue(matched, fail_msg)
+
+        for preview_name in ["train_preview.png", "val_preview.png", "test_preview.png"]:
+            preview_location = _join(previews_path, preview_name)
+            fail_msg = "{} does not exist; {}".format(preview_location, format_incorrect_info)
+            self.assertTrue(_isfile(preview_location), fail_msg)
+
+        manifest_file = open(manifest_path, "r", encoding="utf-8")
+        manifest = _load(manifest_file)
+        manifest_file.close()
+        self.assertEqual(manifest["random_seed"], 20261222)
+        self.assertEqual(manifest["fragment_resolution"], 16)
+        self.assertTrue(manifest["counts"]["train"]["files"] > 0)
+        self.assertTrue(manifest["counts"]["val"]["files"] > 0)
+        self.assertTrue(manifest["counts"]["test"]["files"] > 0)
 
         self._log_method_end(method_name)
 

@@ -1,0 +1,110 @@
+{
+    "input_folder": null,
+    "output_folder": null,
+    "class_name": "texture",
+    "fragment_resolution": 32,
+    "scale_factors": [
+        8,
+        16,
+        32,
+        64
+    ],
+    "input_margin": 16,
+    "image_extensions": [
+        ".bmp",
+        ".jpeg",
+        ".jpg",
+        ".png",
+        ".tif",
+        ".tiff"
+    ],
+    "enhancement": {
+        "enabled": true,
+        "pivot_color": [
+            172.5,
+            170.5,
+            158.5
+        ],
+        "contrast_factor": 2.2,
+        "target_mean": 128.0,
+        "unsharp_radius": 1.2,
+        "unsharp_percent": 85,
+        "unsharp_threshold": 2
+    },
+    "filters": {
+        "minimum_luminance_mean": 95.0,
+        "maximum_luminance_mean": 225.0,
+        "flat_luminance_standard_deviation": 0.7,
+        "flat_gradient_mean": 0.2,
+        "dark_luminance_threshold": 60.0,
+        "dark_luminance_standard_deviation": 4.0,
+        "maximum_warmth_mean": 150.0
+    },
+    "split": {
+        "block_count": 7,
+        "block_roles": [
+            "train",
+            "train",
+            "val",
+            "train",
+            "test",
+            "train",
+            "train"
+        ],
+        "role_shift_per_scan": 2
+    },
+    "sampling": {
+        "manual_seed": 20261222,
+        "vein_rich_fraction": 0.3,
+        "vein_rich_quantile": 0.7,
+        "quotas": {
+            "train": {
+                "8": 800,
+                "16": 1000,
+                "32": 800,
+                "64": 500
+            },
+            "val": {
+                "8": 220,
+                "16": 260,
+                "32": 220,
+                "64": 160
+            },
+            "test": {
+                "8": 220,
+                "16": 260,
+                "32": 220,
+                "64": 160
+            }
+        },
+        "spacing": {
+            "train": {
+                "8": 32,
+                "16": 20,
+                "32": 8,
+                "64": 4
+            },
+            "val": {
+                "8": 32,
+                "16": 20,
+                "32": 8,
+                "64": 3
+            },
+            "test": {
+                "8": 32,
+                "16": 20,
+                "32": 8,
+                "64": 3
+            }
+        }
+    },
+    "augmentation": {
+        "dihedral": true
+    },
+    "output": {
+        "compress_level": 3,
+        "preview_patch_count": 144,
+        "preview_scale": 4,
+        "save_previews": true
+    }
+}
