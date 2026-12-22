@@ -10,7 +10,7 @@ import traceback
 import typing
 from os import path as os_path
 
-from aidesign_widgets.libs import defaults, texture_dataset, utils
+from aidesign_widgets.libs import defaults, textures, utils
 
 brief_usage = "widgets texture-dataset"
 """Brief usage."""
@@ -93,7 +93,7 @@ def _prep_and_build(logs: list[typing.IO]) -> None:
     """
     global config_loc
     config = utils.load_json(config_loc)
-    manifest = texture_dataset.build_texture_dataset(config, logs)
+    manifest = textures.build_texture_dataset(config, logs)
     utils.logln(logs, f"Built texture dataset: {manifest['dataset_name']}")
 
 

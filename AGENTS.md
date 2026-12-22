@@ -99,7 +99,8 @@ A subagent that writes one of those languages follows that section of the guide.
 
 ## Repository conventions
 
-- This repository is the AIDesign-Widgets application collection for image preprocessing.
+- This repository is the AIDesign-Widgets application for texture dataset preprocessing, feature
+  engineering, and augmentation.
 - The Python package is `aidesign_widgets`.
   It has `exes/` for command executables and `libs/` for reusable libraries.
 - `aidesign_widgets_default_configs/` holds the default app data and test data.
@@ -107,7 +108,7 @@ A subagent that writes one of those languages follows that section of the guide.
   Use `uv sync` to create `.venv` and install the package in editable mode.
   Use `uv lock` after a dependency change.
 - Run a command with `uv run widgets <command> ...`.
-  The commands are `help`, `info`, `grid-crop`, `rand-crop`, `path-name`, and `bulk-crop`.
+  The commands are `help`, `info`, `texture-dataset`, and `path-name`.
 - Run the test suite with `uv run pytest`.
   Run the formatting and lint checks with `uv run ruff format .` and `uv run ruff check .`.
 - `docs/` holds the generated project documentation.
@@ -122,9 +123,6 @@ A subagent that writes one of those languages follows that section of the guide.
 Use these terms consistently.
 Do not expand them in every sentence.
 
-- grid crop: crop operation with evenly aligned crop positions.
-- random crop: crop operation with randomly selected crop positions.
-- bulk crop: crop operation that processes every image in an input folder.
 - fragment: input image tile that the application crops or resizes.
 - texture dataset: dataset of fragments built with scale factors, feature enhancement, quality
   filters, spatial splits, sampling quotas, and augmentation settings.

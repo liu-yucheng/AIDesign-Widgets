@@ -1,4 +1,5 @@
 {
+    "input_paths": [],
     "input_folder": null,
     "output_folder": null,
     "class_name": "texture",
@@ -8,6 +9,7 @@
         4
     ],
     "input_margin": 8,
+    "input_frame_index": 0,
     "image_extensions": [
         ".jpg",
         ".jpeg",
@@ -53,16 +55,16 @@
         "vein_rich_quantile": 0.7,
         "quotas": {
             "train": {
+                "2": 4,
+                "4": 4
+            },
+            "val": {
                 "2": 2,
                 "4": 2
             },
-            "val": {
-                "2": 1,
-                "4": 1
-            },
             "test": {
-                "2": 1,
-                "4": 1
+                "2": 2,
+                "4": 2
             }
         },
         "spacing": {
