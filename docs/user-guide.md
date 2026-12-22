@@ -21,6 +21,7 @@ uv run widgets <command> ...
 - `info` prints the package version, author, license, and description.
 - `grid-crop` crops an image with grid-aligned crop positions.
 - `rand-crop` crops an image with randomly selected crop positions.
+- `texture-dataset` builds a multi-scale, feature-enhanced, filtered, split, and augmented texture dataset.
 - `path-name <relative-path>` prints a JSON-compatible quoted path string.
 - `bulk-crop grid` starts a bulk grid cropping session.
 - `bulk-crop rand` starts a bulk random cropping session.
@@ -71,6 +72,32 @@ The `bulk_crop_config.json` file contains the following fields:
 - `bulk_output_path` is the output folder path.
 - `grid_crop_config_overrides` holds the grid crop field overrides.
 - `rand_crop_config_overrides` holds the random crop field overrides.
+
+## Texture Dataset Configuration
+
+The `texture_dataset_config.json` file contains the following fields:
+
+- `input_folder` is the input image folder path.
+- `output_folder` is the output dataset folder path.
+- `class_name` is the class subfolder name inside each split folder.
+- `fragment_resolution` is the fragment height and width in pixels.
+- `scale_factors` is the list of integer area-reduction factors for the scale pyramid.
+- `input_margin` is the source image margin in native pixels to crop before reduction.
+- `image_extensions` is the list of supported input image file extensions.
+- `enhancement` holds `enabled`, `pivot_color`, `contrast_factor`, `target_mean`, `unsharp_radius`,
+  `unsharp_percent`, and `unsharp_threshold`.
+- `filters` holds `minimum_luminance_mean`, `maximum_luminance_mean`,
+  `flat_luminance_standard_deviation`, `flat_gradient_mean`, `dark_luminance_threshold`,
+  `dark_luminance_standard_deviation`, and `maximum_warmth_mean`.
+- `split` holds `block_count`, `block_roles`, and `role_shift_per_scan`.
+- `sampling` holds `manual_seed`, `vein_rich_fraction`, `vein_rich_quantile`, `quotas`, and `spacing`.
+  The `quotas` and `spacing` items map each role to an object keyed by scale factor.
+- `augmentation` holds `dihedral`, which saves all eight dihedral variants for training fragments.
+- `output` holds `compress_level`, `preview_patch_count`, `preview_scale`, and `save_previews`.
+
+The texture dataset command writes `train`, `val`, and `test` ImageFolder subfolders, preview
+sheets, and a `manifest.json` file that records configuration, counts, feature summaries, and
+tool versions.
 
 # Workflow
 

@@ -1,0 +1,92 @@
+{
+    "input_folder": null,
+    "output_folder": null,
+    "class_name": "texture",
+    "fragment_resolution": 16,
+    "scale_factors": [
+        2,
+        4
+    ],
+    "input_margin": 8,
+    "image_extensions": [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".tif",
+        ".tiff",
+        ".bmp"
+    ],
+    "enhancement": {
+        "enabled": true,
+        "pivot_color": [
+            172.5,
+            170.5,
+            158.5
+        ],
+        "contrast_factor": 2.2,
+        "target_mean": 128.0,
+        "unsharp_radius": 1.2,
+        "unsharp_percent": 85,
+        "unsharp_threshold": 2
+    },
+    "filters": {
+        "minimum_luminance_mean": 0.0,
+        "maximum_luminance_mean": 255.0,
+        "flat_luminance_standard_deviation": 0.0,
+        "flat_gradient_mean": 0.0,
+        "dark_luminance_threshold": 0.0,
+        "dark_luminance_standard_deviation": 0.0,
+        "maximum_warmth_mean": 255.0
+    },
+    "split": {
+        "block_count": 3,
+        "block_roles": [
+            "train",
+            "val",
+            "test"
+        ],
+        "role_shift_per_scan": 1
+    },
+    "sampling": {
+        "manual_seed": 20261222,
+        "vein_rich_fraction": 0.3,
+        "vein_rich_quantile": 0.7,
+        "quotas": {
+            "train": {
+                "2": 2,
+                "4": 2
+            },
+            "val": {
+                "2": 1,
+                "4": 1
+            },
+            "test": {
+                "2": 1,
+                "4": 1
+            }
+        },
+        "spacing": {
+            "train": {
+                "2": 16,
+                "4": 8
+            },
+            "val": {
+                "2": 16,
+                "4": 8
+            },
+            "test": {
+                "2": 16,
+                "4": 8
+            }
+        }
+    },
+    "augmentation": {
+        "dihedral": true
+    },
+    "output": {
+        "compress_level": 3,
+        "preview_patch_count": 16,
+        "preview_scale": 4,
+        "save_previews": true
+    }
+}

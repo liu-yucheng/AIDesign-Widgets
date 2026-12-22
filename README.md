@@ -28,6 +28,7 @@ Run the application from the repository root with `uv run widgets <command> ...`
 - `uv run widgets info` shows the package information.
 - `uv run widgets grid-crop` crops an image with grid-aligned crop positions.
 - `uv run widgets rand-crop` crops an image with randomly selected crop positions.
+- `uv run widgets texture-dataset` builds a multi-scale, feature-enhanced, filtered, split, and augmented texture dataset.
 - `uv run widgets path-name <relative-path>` prints a path name as a JSON-compatible quoted string.
 - `uv run widgets bulk-crop grid` starts a bulk grid cropping session.
 - `uv run widgets bulk-crop rand` starts a bulk random cropping session.
@@ -49,6 +50,9 @@ grid-crop:
 rand-crop:
     When:   You want to crop a large image into small pieces, with randomly picked crop positions.
     How-to: widgets rand-crop
+texture-dataset:
+    When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
+    How-to: widgets texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
     How-to: widgets path-name <relative-path>
@@ -69,6 +73,11 @@ bulk-crop:
 - Grid cropping with configurable crop resolution, crop grid size, start position, and resize resolution.
 - Random cropping with configurable crop resolution, crop count, and resize resolution.
 - Optional saved rotations and flips for each crop.
+- Multi-scale texture dataset extraction with integer area reduction at configured scale factors.
+- Per-channel contrast stretching, mean re-centering, and unsharp-mask feature enhancement.
+- Fragment quality filtering, interest scoring, vein-rich stratified sampling, and spatially disjoint train, validation, and test blocks.
+- Dihedral augmentation with all eight symmetry variants for training fragments.
+- PNG dataset output with previews and a JSON manifest that records configuration, counts, and tool versions.
 - Bulk cropping that applies the grid or random configuration to every image in a folder.
 - Configuration files stored in the app data folder with automatic backups.
 
