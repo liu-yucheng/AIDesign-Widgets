@@ -7,22 +7,40 @@ aidesign_widgets/
   __init__.py
   exes/
     widgets.py
-    widgets_bulk_crop.py
-    widgets_grid_crop.py
     widgets_help.py
     widgets_info.py
     widgets_path_name.py
-    widgets_rand_crop.py
     widgets_texture_dataset.py
   libs/
     defaults.py
-    image_features.py
     pack_info.py
-    texture_dataset.py
-    utils.py
+    textures/
+      __init__.py
+      augmentation.py
+      builder.py
+      candidates.py
+      config.py
+      config_defaults.py
+      enhancement.py
+      features.py
+      image_output.py
+      manifest.py
+      positions.py
+      preview.py
+      sampling.py
+      selection.py
+      settings.py
+      sources.py
+    utils/
+      __init__.py
+      clamping.py
+      json_serialization.py
+      log_output.py
+      random_values.py
+      timed_input.py
   tests/
     test_as_blackbox.py
-    test_image_features.py
+    test_textures.py
 aidesign_widgets_default_configs/
   app_data/
   test_data/
@@ -34,88 +52,79 @@ docs/
 `aidesign_widgets/exes/widgets.py` is the main command entry point.
 It reads the first argument and dispatches to one command executable in `aidesign_widgets/exes/`.
 
-The crop command executables read their configuration from `aidesign_widgets_app_data/`.
-The texture dataset command executable reads `texture_dataset_config.json` from the same folder.
-The configuration path, log path, and override values are parsed and verified before each crop operation.
+`aidesign_widgets/exes/widgets_texture_dataset.py` loads `texture_dataset_config.json` from
+`aidesign_widgets_app_data/`, displays the configuration, asks for confirmation, runs the texture
+dataset builder, and writes the operation log.
 
-# Grid Crop Workflow
-
-`aidesign_widgets/exes/widgets_grid_crop.py` implements the grid crop operation.
-
-1. Load `grid_crop_config.json`.
-2. Verify the image path, output path, crop resolution, resize resolution, and crop limits.
-3. Open the source image with Pillow.
-4. Compute the crop positions from the start position and the crop resolution.
-5. Save each crop with the requested flips, rotations, and resize operation.
-6. Write the operation log and configuration to the output folder.
-
-# Random Crop Workflow
-
-`aidesign_widgets/exes/widgets_rand_crop.py` implements the random crop operation.
-
-1. Load `rand_crop_config.json`.
-2. Verify the image path, output path, random seed, crop resolution, and crop count.
-3. Open the source image with Pillow.
-4. Set the random seed from the configuration or from the system entropy.
-5. Select random crop positions inside the source image.
-6. Save each crop with the requested random flips, rotations, and resize operation.
-7. Write the operation log and configuration to the output folder.
-
-# Bulk Crop Workflow
-
-`aidesign_widgets/exes/widgets_bulk_crop.py` implements the bulk crop operation.
-
-1. Load `bulk_crop_config.json`.
-2. Verify the input folder path, output folder path, and override dictionaries.
-3. Back up the current grid crop and random crop configuration files.
-4. Apply the override values to the matching configuration files.
-5. Process every image in the input folder with the grid crop or random crop workflow.
-6. Restore the original configuration files from the backup copies.
+`widgets help`, `widgets info`, and `widgets path-name` are helper commands.
 
 # Texture Dataset Workflow
 
-`aidesign_widgets/exes/widgets_texture_dataset.py` implements the texture dataset building operation.
+`aidesign_widgets/libs/textures/builder.py` implements the integrated texture dataset workflow.
 
-1. Load `texture_dataset_config.json`.
-2. Verify the input folder, output folder, class name, fragment resolution, scale factors, enhancement, filters, split, sampling, augmentation, and output settings.
-3. Resolve and sort the supported source images in the input folder.
-4. Compute the spatial block role pattern for every source image.
-5. For each source image and each scale factor, crop the input margin, apply integer area reduction, and apply feature enhancement.
-6. Divide the reduced image into spatial blocks and select the block role from the rotated role pattern.
-7. Sample spread positions inside each block, compute fragment features, reject fragments that fail the quality limits, and select vein-rich training fragments from the configured interest score quantile.
-8. Save each fragment as a PNG image. Save all eight dihedral variants for training fragments when dihedral augmentation is enabled.
-9. Write split preview sheets and a `manifest.json` file that records configuration, counts, feature summaries, and tool versions.
-10. Write the operation log.
+1. Parse and validate the configuration into the dataclasses in `settings.py`.
+2. Resolve source image files from explicit `input_paths` entries and the optional `input_folder`.
+   Explicit entries can be single very large monolithic image files or folders.
+3. Load each source image frame with `sources.load_source_image`, crop the configured native margin,
+   and convert the frame to RGB.
+4. For each scale factor, apply integer area reduction, then apply contrast stretching, mean
+   re-centering, and unsharp masking with `enhancement.enhance_image`.
+5. Divide the reduced image into spatial blocks and select the block role from the rotated role
+   pattern.
+6. Use the sampling module to sample spread positions, compute fragment features, apply quality
+   filters, and top up candidates when needed.
+7. Select training fragments with vein-rich stratification and select validation and test
+   fragments uniformly.
+8. Save each selected fragment as a PNG image with `image_output.save_fragment_image`.
+   For training fragments, save all eight dihedral variants with `augmentation.make_dihedral_variants`.
+9. Write split preview sheets and a `manifest.json` file with `manifest.create_manifest` and
+   `manifest.write_manifest`.
+10. Write the operation log and timing information.
 
 # Library Layer
 
-`aidesign_widgets/libs/defaults.py` defines the default folder paths and config file names.
+`aidesign_widgets/libs/defaults.py` defines the default folder paths and configuration file names.
 
 `aidesign_widgets/libs/pack_info.py` reads the package metadata at runtime.
 
-`aidesign_widgets/libs/image_features.py` provides image enhancement, fragment feature computation, quality
-filtering, dihedral variant generation, spread position sampling, preview sheet building, and PNG fragment saving.
+`aidesign_widgets/libs/utils/` is a small utility subpackage:
 
-`aidesign_widgets/libs/texture_dataset.py` parses the texture dataset configuration and builds the split dataset,
-preview sheets, and manifest.
+- `timed_input.py` provides the `TimedInput` class.
+- `json_serialization.py` provides JSON file and string load and save helpers.
+- `log_output.py` provides log string, line, and flush helpers.
+- `clamping.py` provides float and integer clamp helpers.
+- `random_values.py` provides random boolean generation.
 
-`aidesign_widgets/libs/utils.py` provides JSON input and output helpers, logging helpers, clamping helpers, random
-boolean generation, and timed input.
+`aidesign_widgets/libs/textures/` is the texture dataset subpackage:
+
+- `settings.py` defines the validated configuration dataclasses.
+- `config_defaults.py` defines the default configuration values.
+- `config.py` parses and validates configuration mappings into settings dataclasses.
+- `sources.py` resolves source paths and loads cropped source image frames.
+- `enhancement.py` applies per-channel contrast stretching, re-centering, and unsharp masking.
+- `features.py` computes fragment features and applies quality filter rules.
+- `augmentation.py` builds all eight dihedral fragment variants.
+- `positions.py` samples spread positions with spacing relaxation fallback.
+- `candidates.py` defines the fragment candidate data structure.
+- `sampling.py` collects and filters candidate fragments inside one spatial block.
+- `selection.py` selects candidates with optional vein-rich stratification.
+- `image_output.py` saves PNG fragment images.
+- `preview.py` builds fragment preview sheets.
+- `manifest.py` accumulates feature statistics and writes the dataset manifest.
+- `builder.py` coordinates the complete dataset building workflow.
 
 # Configuration Storage
 
 The default app data is in `aidesign_widgets_default_configs/app_data/`.
 The local app data is in `aidesign_widgets_app_data/`.
-The bulk crop backup copies are in `aidesign_widgets_app_data/bulk_crop_backups/`.
 The texture dataset configuration is `aidesign_widgets_app_data/texture_dataset_config.json`.
 The command log is in `aidesign_widgets_app_data/log.txt`.
 
 # Result Handling
 
-Each crop operation writes the cropped images and a log file to the configured output path.
-The output file names include the source image name and the crop position or crop index.
-
 The texture dataset operation writes `train/<class_name>/`, `val/<class_name>/`, and
 `test/<class_name>/` PNG folders, optional `previews/` preview sheets, and `manifest.json`.
 Training file names include the source image name, scale factor, block index, local index, and
 dihedral variant index.
+Validation and test file names include the source image name, scale factor, block index, and local
+index.

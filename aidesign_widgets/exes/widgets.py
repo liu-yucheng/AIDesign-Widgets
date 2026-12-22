@@ -77,16 +77,6 @@ def _run_command():
 
         widgets_help.argv_copy = argv_copy
         widgets_help.run()
-    elif command == "grid-crop":
-        from aidesign_widgets.exes import widgets_grid_crop
-
-        widgets_grid_crop.argv_copy = argv_copy
-        widgets_grid_crop.run()
-    elif command == "rand-crop":
-        from aidesign_widgets.exes import widgets_rand_crop
-
-        widgets_rand_crop.argv_copy = argv_copy
-        widgets_rand_crop.run()
     elif command == "path-name":
         from aidesign_widgets.exes import widgets_path_name
 
@@ -102,11 +92,6 @@ def _run_command():
 
         widgets_info.argv_copy = argv_copy
         widgets_info.run()
-    elif command == "bulk-crop":
-        from aidesign_widgets.exes import widgets_bulk_crop
-
-        widgets_bulk_crop.argv_copy = argv_copy
-        widgets_bulk_crop.run()
     else:
         print(unknown_cmd_info.format(command), file=_stderr)
         _exit(1)
