@@ -5,7 +5,7 @@ AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 # AIDesign-Widgets
 
-AIDesign widget collection application for image dataset preprocessing.
+AIDesign widget collection application for texture dataset preprocessing, feature engineering, and augmentation.
 
 # Installation
 
@@ -26,12 +26,8 @@ Run the application from the repository root with `uv run widgets <command> ...`
 
 - `uv run widgets help` shows the command help page.
 - `uv run widgets info` shows the package information.
-- `uv run widgets grid-crop` crops an image with grid-aligned crop positions.
-- `uv run widgets rand-crop` crops an image with randomly selected crop positions.
-- `uv run widgets texture-dataset` builds a multi-scale, feature-enhanced, filtered, split, and augmented texture dataset.
+- `uv run widgets texture-dataset` builds an enhanced, multi-scale, split, and augmented texture dataset.
 - `uv run widgets path-name <relative-path>` prints a path name as a JSON-compatible quoted string.
-- `uv run widgets bulk-crop grid` starts a bulk grid cropping session.
-- `uv run widgets bulk-crop rand` starts a bulk random cropping session.
 
 # Help Page
 
@@ -44,42 +40,28 @@ help:
 info:
     When:   You need package info.
     How-to: widgets info
-grid-crop:
-    When:   You want to crop a large image into small pieces, with the crop positions having a grid-like alignment.
-    How-to: widgets grid-crop
-rand-crop:
-    When:   You want to crop a large image into small pieces, with randomly picked crop positions.
-    How-to: widgets rand-crop
 texture-dataset:
     When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
     How-to: widgets texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
     How-to: widgets path-name <relative-path>
-bulk-crop:
-    When:   You want to crop all the images in a folder and save the crops into subfolders of another folder.
-    How-to: widgets bulk-crop <command> ...
-    ==== Commands ====
-    grid:
-        When:   You want to start a bulk grid cropping session.
-        How-to: widgets bulk-crop grid
-    rand:
-        When:   You want to start a bulk random cropping session.
-        How-to: widgets bulk-crop rand
 ```
 
 # Features
 
-- Grid cropping with configurable crop resolution, crop grid size, start position, and resize resolution.
-- Random cropping with configurable crop resolution, crop count, and resize resolution.
-- Optional saved rotations and flips for each crop.
-- Multi-scale texture dataset extraction with integer area reduction at configured scale factors.
+- Integrated texture dataset building from one or more very large monolithic source images or folders.
+- Multi-scale fragment extraction with integer area reduction at configured scale factors.
+- Optional multi-frame source selection with `input_frame_index`.
 - Per-channel contrast stretching, mean re-centering, and unsharp-mask feature enhancement.
-- Fragment quality filtering, interest scoring, vein-rich stratified sampling, and spatially disjoint train, validation, and test blocks.
+- Fragment quality filtering with luminance, gradient, dark speck, and warmth rules.
+- Interest scoring and vein-rich stratified sampling for training fragments.
+- Spatially disjoint train, validation, and test blocks with rotated role patterns between source images.
 - Dihedral augmentation with all eight symmetry variants for training fragments.
-- PNG dataset output with previews and a JSON manifest that records configuration, counts, and tool versions.
-- Bulk cropping that applies the grid or random configuration to every image in a folder.
-- Configuration files stored in the app data folder with automatic backups.
+- Spread position sampling with spacing relaxation fallback for dense sampling.
+- PNG dataset output with ImageFolder split folders, preview sheets, and a JSON manifest that records configuration,
+  counts, feature summaries, and tool versions.
+- Configuration files stored in the app data folder.
 
 # Dependencies
 
@@ -107,7 +89,7 @@ Other `README.*` files in this repository are listed below.
 
 # Code Style
 
-The source code follows the Google Python Style Guide and the repository style guides in `__styles__/`.
+The source code follows the Google Python Style Guide and the style guides in `__styles__/`.
 
 Use `uv run ruff format .` for formatting and imports.
 Use `uv run ruff check .` for lint checks.

@@ -1,7 +1,7 @@
 <!---
 Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
---->
+-->
 
 # AIDesign-Widgets Application Data Folder
 
@@ -19,57 +19,6 @@ This file itself.
 
 Texts.
 
-## `bulk_crop_config.json`
-
-Bulk cropping configuration.
-
-Configuration items. Type `dict[str, typing.Union[dict, list, str, bool, int, float, None]]`.
-
-Configuration item descriptions are listed below.
-
-- `bulk_input_path`. Type `str`.
-- `bulk_output_path`. Type `str`.
-- `grid_crop_config_overrides`. Type `dict`.
-  - See the `grid_crop_config.json` section for `dict` item descriptions.
-- `rand_crop_config_overrides`. Type `dict`.
-  - See the `rand_crop_config.json` section for `dict` item descriptions.
-
-## `grid_crop_config.json`
-
-Grid cropping configuration.
-
-Configuration items. Type `dict[str, typing.Union[dict, list, str, bool, int, float, None]]`.
-
-Configuration item descriptions are listed below.
-
-- `image_location`. Type `str`.
-- `output_path`. Type `str`.
-- `save_flips`. Whether to save the flipped crops. Type `bool`. Supported flips: `"", "x", "y", "xy"`.
-- `save_rotations`. Whether to save the rotated crops. Type `bool`. Supported rotations: `"", "180"`.
-- `crop_resolution`. Cropping resolution. Type `int`. Range [0, ).
-- `resize_resolution`. Type `typing.Union[None, int]`. Range [0, ).
-- `start_position_x`. X-axis start position. Type `int`. Range [0, ).
-- `start_position_y`. Y-axis start position. Type `int`. Range [0, ).
-- `max_crop_count_x`. X-axis maximum crop count. Type `typing.Union[None, int]`. Range [0, ).
-- `max_crop_count_y`. Y-axis maximum crop count. Type `typing.Union[None, int]`. Range [0, ).
-
-## `rand_crop_config.json`
-
-Random cropping configuration.
-
-Configuration items. Type `dict[str, typing.Union[dict, list, str, bool, int, float, None]]`.
-
-Configuration item descriptions are listed below.
-
-- `image_location`. Type `str`.
-- `output_path`. Type `str`.
-- `manual_seed`. Type `typing.Union[None, int]`. Range [0, ).
-- `random_flipping`. Whether to randomly flip the crops. Type `bool`. Supported flips: `"", "x", "y", "xy"`.
-- `random_rotating`. Whether to randomly rotate the crops. Type `bool`. Supported rotations: `"", "180"`.
-- `crop_resolution`. Cropping resolution. Type `int`. Range [0, ).
-- `resize_resolution`. Type `typing.Union[None, int]`. Range [0, ).
-- `crop_count`. Type `int`. Range [0, ).
-
 ## `texture_dataset_config.json`
 
 Texture dataset building configuration.
@@ -78,13 +27,15 @@ Configuration items. Type `dict[str, typing.Union[dict, list, str, bool, int, fl
 
 Configuration item descriptions are listed below.
 
-- `input_folder`. Type `str`.
-- `output_folder`. Type `str`.
-- `class_name`. Class subfolder name. Type `str`.
+- `input_paths`. Source image files or folders. Type `list[str]`.
+- `input_folder`. Optional additional source image folder. Type `typing.Union[None, str]`.
+- `output_folder`. Output dataset folder. Type `str`.
+- `class_name`. Class subfolder name inside each split folder. Type `str`.
 - `fragment_resolution`. Fragment height and width in pixels. Type `int`. Range [2, ).
 - `scale_factors`. Integer area-reduction factors for the scale pyramid. Type `list[int]`. Range [1, ).
 - `input_margin`. Source image margin in native pixels to crop before reduction. Type `int`. Range [0, ).
-- `image_extensions`. Supported input image file extensions. Type `list[str]`.
+- `input_frame_index`. Frame index for multi-frame source images. Type `int`. Range [0, ).
+- `image_extensions`. Supported folder image file extensions. Type `list[str]`.
 - `enhancement`. Type `dict`.
   - `enabled`. Whether to apply feature enhancement. Type `bool`.
   - `pivot_color`. Red, green, and blue pivot values. Type `list[float]`. Length 3.
@@ -125,6 +76,6 @@ Texts.
 
 ## `log.txt`
 
-**Note:** Not present until an AIDesign-Blend blending session completes.
+**Note:** Not present until an AIDesign-Widgets session completes.
 
 Log.

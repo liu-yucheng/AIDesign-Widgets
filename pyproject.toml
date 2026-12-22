@@ -1,6 +1,6 @@
 [project]
 name = "aidesign-widgets"
-version = "2.1.0"
+version = "2.2.0"
 description = "AIDesign widget collection application."
 readme = "README.md"
 requires-python = ">=3.12"
