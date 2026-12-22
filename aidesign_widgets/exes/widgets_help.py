@@ -38,28 +38,12 @@ help:
 info:
     When:   You need package info.
     How-to: widgets info
-grid-crop:
-    When:   You want to crop a large image into small pieces, with the crop positions having a grid-like alignment.
-    How-to: widgets grid-crop
-rand-crop:
-    When:   You want to crop a large image into small pieces, with randomly picked crop positions.
-    How-to: widgets rand-crop
 texture-dataset:
     When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
     How-to: widgets texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
     How-to: widgets path-name <relative-path>
-bulk-crop:
-    When:   You want to crop all the images in a folder and save the crops into subfolders of another folder.
-    How-to: widgets bulk-crop <command> ...
-    ==== Commands ====
-    grid:
-        When:   You want to start a bulk grid cropping session.
-        How-to: widgets bulk-crop grid
-    rand:
-        When:   You want to start a bulk random cropping session.
-        How-to: widgets bulk-crop rand
 
 """.strip()
 """Primary info to display."""
