@@ -30,6 +30,8 @@ rand_crop_config_name = "rand_crop_config.json"
 """"rand-crop" config name."""
 bulk_crop_config_name = "bulk_crop_config.json"
 """"bulk-crop" config name."""
+texture_dataset_config_name = "texture_dataset_config.json"
+""""texture-dataset" config name."""
 
 bulk_crop_backups_path = _join(app_data_path, "bulk_crop_backups")
 """"bulk-crop" backup path."""

@@ -44,6 +44,9 @@ grid-crop:
 rand-crop:
     When:   You want to crop a large image into small pieces, with randomly picked crop positions.
     How-to: widgets rand-crop
+texture-dataset:
+    When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
+    How-to: widgets texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
     How-to: widgets path-name <relative-path>

@@ -21,7 +21,9 @@ Do not add a `requirements.txt` file.
 Run the full test suite with `uv run pytest`.
 
 The test suite in `aidesign_widgets/tests/test_as_blackbox.py` tests the command executables as a black box.
-It tests the help, info, path name, grid crop, random crop, and bulk crop commands.
+It tests the help, info, path name, grid crop, random crop, texture dataset, and bulk crop commands.
+The unit tests in `aidesign_widgets/tests/test_image_features.py` test the feature engineering and
+augmentation primitives.
 
 The tests use the default test images and configurations in `aidesign_widgets_default_configs/test_data/`.
 The test run creates and removes temporary folders in the repository root.
@@ -47,6 +49,6 @@ Merge the development updates with `gbu merge-dev-updates`.
 Tag the main branch with `gbu tag-main v<major>.<minor>.<patch>`.
 Push the branches and tags with `gbu push-updates`.
 
-The current major version is 2.0.1.
+The current major version is 2.1.0.
 
 Do not commit `.venv`, app data, or test data.

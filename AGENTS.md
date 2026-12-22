@@ -126,6 +126,13 @@ Do not expand them in every sentence.
 - random crop: crop operation with randomly selected crop positions.
 - bulk crop: crop operation that processes every image in an input folder.
 - fragment: input image tile that the application crops or resizes.
+- texture dataset: dataset of fragments built with scale factors, feature enhancement, quality
+  filters, spatial splits, sampling quotas, and augmentation settings.
+- scale factor: integer area-reduction factor that maps a fragment to `scale_factor * fragment_resolution`
+  native pixels per side.
+- dihedral variant: one of the eight symmetry transforms of a fragment: identity, horizontal flip,
+  vertical flip, 180-degree rotation, 90-degree rotation, 270-degree rotation, transpose, and anti-transpose.
+- vein-rich: having a high interest score from gradient energy, warmth, and luminance variation.
 - app data: folder that stores the command configurations.
 - API: application programming interface.
 - CLI: command line interface.
