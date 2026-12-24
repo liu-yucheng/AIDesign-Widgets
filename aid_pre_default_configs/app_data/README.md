@@ -3,9 +3,9 @@ Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 -->
 
-# AIDesign-Widgets Application Data Folder
+# AIDesign-Pre-Modeling Application Data Folder
 
-A folder that holds the subfolders and files that the AIDesign-Widgets application data needs.
+A folder that holds the subfolders and files that the AIDesign-Pre-Modeling application data needs.
 
 # Documentation Files
 
@@ -76,6 +76,6 @@ Texts.
 
 ## `log.txt`
 
-**Note:** Not present until an AIDesign-Widgets session completes.
+**Note:** Not present until an AIDesign-Pre-Modeling session completes.
 
 Log.

@@ -1,4 +1,4 @@
-""" "widgets path-name" command executable."""
+""" "aid-pre path-name" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -20,10 +20,10 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "widgets path-name <relative-path>"
+brief_usage = "aid-pre path-name <relative-path>"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: widgets help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-pre help")
 """Usage."""
 
 info = "{}"

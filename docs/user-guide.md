@@ -1,20 +1,20 @@
-# AIDesign-Widgets User Guide
+# AIDesign-Pre-Modeling User Guide
 
 # Installation
 
-AIDesign-Widgets uses `uv` and Python 3.12.
+AIDesign-Pre-Modeling uses `uv` and Python 3.12.
 
 1. Open a command line window in the repository root.
 2. Run `uv sync`.
-   This command creates `.venv`, installs `aidesign_widgets` in editable mode, and installs the dependencies.
-3. Run `uv run widgets help` to verify the command installation.
+   This command creates `.venv`, installs `aid_pre` in editable mode, and installs the dependencies.
+3. Run `uv run aid-pre help` to verify the command installation.
 
 # Commands
 
-All commands run through the `widgets` console script.
+All commands run through the `aid-pre` console script.
 
 ```text
-uv run widgets <command> ...
+uv run aid-pre <command> ...
 ```
 
 - `help` prints the command help page.
@@ -27,8 +27,8 @@ Press Enter to accept the default answer.
 
 # Configuration Files
 
-The command configurations are in `aidesign_widgets_app_data/` during local use.
-The default configurations are in `aidesign_widgets_default_configs/app_data/`.
+The command configurations are in `.aid_pre_appdata/` during local use.
+The default configurations are in `aid_pre_default_configs/app_data/`.
 
 ## Texture Dataset Configuration
 
@@ -61,8 +61,8 @@ tool versions.
 
 # Workflow
 
-1. Edit the configuration file in `aidesign_widgets_app_data/`.
-2. Run `uv run widgets texture-dataset`.
+1. Edit the configuration file in `.aid_pre_appdata/`.
+2. Run `uv run aid-pre texture-dataset`.
 3. Review the displayed configuration and confirm the run.
 4. Check the output folder for the split fragment folders, preview sheets, manifest, and log file.
 

@@ -5,10 +5,10 @@
 
 import numpy
 
-from aidesign_widgets.libs.textures import features as feature_tools
-from aidesign_widgets.libs.textures import positions
-from aidesign_widgets.libs.textures.candidates import FragmentCandidate
-from aidesign_widgets.libs.textures.settings import FilterSettings
+from aid_pre.libs.textures import features as feature_tools
+from aid_pre.libs.textures import positions
+from aid_pre.libs.textures.candidates import FragmentCandidate
+from aid_pre.libs.textures.settings import FilterSettings
 
 
 def sample_block_candidates(

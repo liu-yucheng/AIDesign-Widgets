@@ -1,4 +1,4 @@
-""" "widgets texture-dataset" command executable."""
+""" "aid-pre texture-dataset" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -10,15 +10,15 @@ import traceback
 import typing
 from os import path as os_path
 
-from aidesign_widgets.libs import defaults, textures, utils
+from aid_pre.libs import defaults, textures, utils
 
-brief_usage = "widgets texture-dataset"
+brief_usage = "aid-pre texture-dataset"
 """Brief usage."""
 
 usage = rf"""
 
 Usage: {brief_usage}
-Help: widgets help
+Help: aid-pre help
 
 """.strip()
 """Usage."""
@@ -104,7 +104,7 @@ def _start_building() -> None:
     log_file: typing.IO = open(log_loc, "a+", encoding="utf-8")
     all_logs = [sys.stdout, log_file]
     error_logs = [sys.stderr, log_file]
-    utils.logln(all_logs, "AIDesign-Widgets texture dataset building\n-")
+    utils.logln(all_logs, "AIDesign-Pre-Modeling texture dataset building\n-")
 
     try:
         _prep_and_build(all_logs)

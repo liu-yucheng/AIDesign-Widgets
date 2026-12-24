@@ -1,4 +1,4 @@
-""" "widgets help" command executable."""
+""" "aid-pre help" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -17,33 +17,33 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "widgets help"
+brief_usage = "aid-pre help"
 """Brief usage."""
 
 usage = rf"""
 
 Usage: {brief_usage}
-Help: widgets help
+Help: aid-pre help
 
 """.strip()
 """Usage."""
 
 info = r"""
 
-Usage: widgets <command> ...
+Usage: aid-pre <command> ...
 ==== Commands ====
 help:
     When:   You need help info. For example, now.
-    How-to: widgets help
+    How-to: aid-pre help
 info:
     When:   You need package info.
-    How-to: widgets info
+    How-to: aid-pre info
 texture-dataset:
     When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
-    How-to: widgets texture-dataset
+    How-to: aid-pre texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
-    How-to: widgets path-name <relative-path>
+    How-to: aid-pre path-name <relative-path>
 
 """.strip()
 """Primary info to display."""
