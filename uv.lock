@@ -3,8 +3,8 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
-name = "aidesign-widgets"
-version = "2.2.1"
+name = "aid-pre"
+version = "3.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },

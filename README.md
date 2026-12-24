@@ -3,9 +3,9 @@ Copyright 2021-2026 Yucheng Liu. Under the AGPL 3.0 License.
 AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 -->
 
-# AIDesign-Widgets
+# AIDesign-Pre-Modeling
 
-AIDesign widget collection application for texture dataset preprocessing, feature engineering, and augmentation.
+AIDesign pre-modeling application for texture dataset preprocessing, feature engineering, and augmentation.
 
 # Installation
 
@@ -16,36 +16,36 @@ This application uses `uv` and Python 3.12.
 3. Run `uv sync`.
    This command creates `.venv`, installs the project in editable mode, and installs the dependencies from
    `pyproject.toml`.
-4. Run `uv run widgets help` to check the command installation.
+4. Run `uv run aid-pre help` to check the command installation.
 
 The project metadata and dependency pins are in `pyproject.toml` and `uv.lock`.
 
 # Usage
 
-Run the application from the repository root with `uv run widgets <command> ...`.
+Run the application from the repository root with `uv run aid-pre <command> ...`.
 
-- `uv run widgets help` shows the command help page.
-- `uv run widgets info` shows the package information.
-- `uv run widgets texture-dataset` builds an enhanced, multi-scale, split, and augmented texture dataset.
-- `uv run widgets path-name <relative-path>` prints a path name as a JSON-compatible quoted string.
+- `uv run aid-pre help` shows the command help page.
+- `uv run aid-pre info` shows the package information.
+- `uv run aid-pre texture-dataset` builds an enhanced, multi-scale, split, and augmented texture dataset.
+- `uv run aid-pre path-name <relative-path>` prints a path name as a JSON-compatible quoted string.
 
 # Help Page
 
 ```text
-Usage: widgets <command> ...
+Usage: aid-pre <command> ...
 ==== Commands ====
 help:
     When:   You need help info. For example, now.
-    How-to: widgets help
+    How-to: aid-pre help
 info:
     When:   You need package info.
-    How-to: widgets info
+    How-to: aid-pre info
 texture-dataset:
     When:   You want to build an enhanced, multi-scale, split, and augmented texture dataset.
-    How-to: widgets texture-dataset
+    How-to: aid-pre texture-dataset
 path-name:
     When:   You want to show a path name as an escaped string with quotes, which can be directly used in JSON.
-    How-to: widgets path-name <relative-path>
+    How-to: aid-pre path-name <relative-path>
 ```
 
 # Features
@@ -85,7 +85,7 @@ The project documentation is in the `docs/` directory.
 
 Other `README.*` files in this repository are listed below.
 
-- [Widgets application data `README`](aidesign_widgets_default_configs/app_data/README.md)
+- [Pre-Modeling application data `README`](aid_pre_default_configs/app_data/README.md)
 
 # Code Style
 

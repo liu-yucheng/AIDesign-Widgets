@@ -5,9 +5,9 @@
 
 import typing
 
-from aidesign_widgets.libs.textures import config_defaults as defaults
-from aidesign_widgets.libs.textures import config_sections
-from aidesign_widgets.libs.textures import settings as texture_settings
+from aid_pre.libs.textures import config_defaults as defaults
+from aid_pre.libs.textures import config_sections
+from aid_pre.libs.textures import settings as texture_settings
 
 
 def _parse_input_paths(raw_config: typing.Mapping[str, typing.Any]) -> tuple[tuple[str, ...], typing.Union[str, None]]:

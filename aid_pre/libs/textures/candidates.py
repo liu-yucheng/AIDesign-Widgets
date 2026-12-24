@@ -7,7 +7,7 @@ import dataclasses
 
 import numpy
 
-from aidesign_widgets.libs.textures.features import FragmentFeatures
+from aid_pre.libs.textures.features import FragmentFeatures
 
 
 @dataclasses.dataclass(frozen=True)

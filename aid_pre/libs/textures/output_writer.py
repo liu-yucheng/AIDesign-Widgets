@@ -9,10 +9,10 @@ import typing
 
 import numpy
 
-from aidesign_widgets.libs import utils
-from aidesign_widgets.libs.textures import augmentation, image_output
-from aidesign_widgets.libs.textures import preview as preview_tools
-from aidesign_widgets.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
+from aid_pre.libs import utils
+from aid_pre.libs.textures import augmentation, image_output
+from aid_pre.libs.textures import preview as preview_tools
+from aid_pre.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
 
 
 def save_candidate_fragments(

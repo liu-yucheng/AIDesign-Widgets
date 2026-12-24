@@ -7,7 +7,7 @@ import dataclasses
 
 import numpy
 
-from aidesign_widgets.libs.textures.settings import FilterSettings
+from aid_pre.libs.textures.settings import FilterSettings
 
 
 @dataclasses.dataclass(frozen=True)

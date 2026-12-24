@@ -5,8 +5,8 @@
 
 import numpy
 
-from aidesign_widgets.libs.textures.candidates import FragmentCandidate
-from aidesign_widgets.libs.textures.settings import SamplingSettings
+from aid_pre.libs.textures.candidates import FragmentCandidate
+from aid_pre.libs.textures.settings import SamplingSettings
 
 
 def select_pool_items(

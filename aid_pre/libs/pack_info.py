@@ -14,7 +14,7 @@ _metadata = metadata.metadata
 
 # -
 
-pack_name = "aidesign-widgets"
+pack_name = "aid-pre"
 """Package name."""
 ver = "<unknown version>"
 """Version."""

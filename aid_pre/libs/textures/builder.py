@@ -10,11 +10,11 @@ import typing
 
 import numpy
 
-from aidesign_widgets.libs import utils
-from aidesign_widgets.libs.textures import config as texture_config
-from aidesign_widgets.libs.textures import enhancement, naming, output_writer, sampling, selection, sources
-from aidesign_widgets.libs.textures import manifest as manifest_tools
-from aidesign_widgets.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
+from aid_pre.libs import utils
+from aid_pre.libs.textures import config as texture_config
+from aid_pre.libs.textures import enhancement, naming, output_writer, sampling, selection, sources
+from aid_pre.libs.textures import manifest as manifest_tools
+from aid_pre.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
 
 
 def _find_scale_setting(mapping: dict[str, dict[str, int]], role: str, scale_factor: int, default: int) -> int:

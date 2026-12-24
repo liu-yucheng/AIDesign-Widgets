@@ -1,8 +1,8 @@
-# AIDesign-Widgets Development Guide
+# AIDesign-Pre-Modeling Development Guide
 
 # Environment
 
-AIDesign-Widgets uses `uv` with Python 3.12.
+AIDesign-Pre-Modeling uses `uv` with Python 3.12.
 
 The project metadata is in `pyproject.toml`.
 The resolved dependency versions are in `uv.lock`.
@@ -20,12 +20,12 @@ Do not add a `requirements.txt` file.
 
 Run the full test suite with `uv run pytest`.
 
-The test suite in `aidesign_widgets/tests/test_as_blackbox.py` tests the command executables as a black box.
+The test suite in `aid_pre/tests/test_as_blackbox.py` tests the command executables as a black box.
 It tests the help, info, path name, and texture dataset commands.
-The unit tests in `aidesign_widgets/tests/test_textures.py` test the feature engineering, augmentation,
+The unit tests in `aid_pre/tests/test_textures.py` test the feature engineering, augmentation,
 configuration parsing, and source resolution modules.
 
-The tests use the default test images and configuration in `aidesign_widgets_default_configs/test_data/`.
+The tests use the default test images and configuration in `aid_pre_default_configs/test_data/`.
 The test run creates and removes temporary folders in the repository root.
 
 # Code Style
@@ -49,6 +49,6 @@ Merge the development updates with `gbu merge-dev-updates`.
 Tag the main branch with `gbu tag-main v<major>.<minor>.<patch>`.
 Push the branches and tags with `gbu push-updates`.
 
-The current major version is 2.2.1.
+The current major version is 3.0.0.
 
 Do not commit `.venv`, app data, or test data.
