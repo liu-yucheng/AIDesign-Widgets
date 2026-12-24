@@ -1,16 +1,16 @@
-# AIDesign-Widgets Architecture
+# AIDesign-Pre-Modeling Architecture
 
 # Package Layout
 
 ```text
-aidesign_widgets/
+aid_pre/
   __init__.py
   exes/
-    widgets.py
-    widgets_help.py
-    widgets_info.py
-    widgets_path_name.py
-    widgets_texture_dataset.py
+    aid_pre.py
+    aid_pre_help.py
+    aid_pre_info.py
+    aid_pre_path_name.py
+    aid_pre_texture_dataset.py
   libs/
     defaults.py
     pack_info.py
@@ -41,7 +41,7 @@ aidesign_widgets/
   tests/
     test_as_blackbox.py
     test_textures.py
-aidesign_widgets_default_configs/
+aid_pre_default_configs/
   app_data/
   test_data/
 docs/
@@ -49,18 +49,18 @@ docs/
 
 # Command Layer
 
-`aidesign_widgets/exes/widgets.py` is the main command entry point.
-It reads the first argument and dispatches to one command executable in `aidesign_widgets/exes/`.
+`aid_pre/exes/aid_pre.py` is the main command entry point.
+It reads the first argument and dispatches to one command executable in `aid_pre/exes/`.
 
-`aidesign_widgets/exes/widgets_texture_dataset.py` loads `texture_dataset_config.json` from
-`aidesign_widgets_app_data/`, displays the configuration, asks for confirmation, runs the texture
+`aid_pre/exes/aid_pre_texture_dataset.py` loads `texture_dataset_config.json` from
+`.aid_pre_appdata/`, displays the configuration, asks for confirmation, runs the texture
 dataset builder, and writes the operation log.
 
-`widgets help`, `widgets info`, and `widgets path-name` are helper commands.
+`aid-pre help`, `aid-pre info`, and `aid-pre path-name` are helper commands.
 
 # Texture Dataset Workflow
 
-`aidesign_widgets/libs/textures/builder.py` implements the integrated texture dataset workflow.
+`aid_pre/libs/textures/builder.py` implements the integrated texture dataset workflow.
 
 1. Parse and validate the configuration into the dataclasses in `settings.py`.
 2. Resolve source image files from explicit `input_paths` entries and the optional `input_folder`.
@@ -83,11 +83,11 @@ dataset builder, and writes the operation log.
 
 # Library Layer
 
-`aidesign_widgets/libs/defaults.py` defines the default folder paths and configuration file names.
+`aid_pre/libs/defaults.py` defines the default folder paths and configuration file names.
 
-`aidesign_widgets/libs/pack_info.py` reads the package metadata at runtime.
+`aid_pre/libs/pack_info.py` reads the package metadata at runtime.
 
-`aidesign_widgets/libs/utils/` is a small utility subpackage:
+`aid_pre/libs/utils/` is a small utility subpackage:
 
 - `timed_input.py` provides the `TimedInput` class.
 - `json_serialization.py` provides JSON file and string load and save helpers.
@@ -95,7 +95,7 @@ dataset builder, and writes the operation log.
 - `clamping.py` provides float and integer clamp helpers.
 - `random_values.py` provides random boolean generation.
 
-`aidesign_widgets/libs/textures/` is the texture dataset subpackage:
+`aid_pre/libs/textures/` is the texture dataset subpackage:
 
 - `settings.py` defines the validated configuration dataclasses.
 - `config_defaults.py` defines the default configuration values.
@@ -115,10 +115,10 @@ dataset builder, and writes the operation log.
 
 # Configuration Storage
 
-The default app data is in `aidesign_widgets_default_configs/app_data/`.
-The local app data is in `aidesign_widgets_app_data/`.
-The texture dataset configuration is `aidesign_widgets_app_data/texture_dataset_config.json`.
-The command log is in `aidesign_widgets_app_data/log.txt`.
+The default app data is in `aid_pre_default_configs/app_data/`.
+The local app data is in `.aid_pre_appdata/`.
+The texture dataset configuration is `.aid_pre_appdata/texture_dataset_config.json`.
+The command log is in `.aid_pre_appdata/log.txt`.
 
 # Result Handling
 

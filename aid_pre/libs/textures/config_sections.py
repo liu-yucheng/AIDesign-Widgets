@@ -5,8 +5,8 @@
 
 import typing
 
-from aidesign_widgets.libs.textures import config_defaults as defaults
-from aidesign_widgets.libs.textures import settings as texture_settings
+from aid_pre.libs.textures import config_defaults as defaults
+from aid_pre.libs.textures import settings as texture_settings
 
 
 def as_section(values: typing.Any, defaults_section: dict, section_name: str) -> dict:

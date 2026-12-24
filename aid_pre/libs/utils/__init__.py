@@ -6,7 +6,7 @@ This package provides JSON serialization, log output, clamping, random value, an
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
-from aidesign_widgets.libs.utils import clamping, json_serialization, log_output, random_values, timed_input
+from aid_pre.libs.utils import clamping, json_serialization, log_output, random_values, timed_input
 
 TimedInput = timed_input.TimedInput
 """Timed standard input reader class."""

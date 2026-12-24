@@ -10,7 +10,7 @@ import numpy
 import pytest
 from PIL import Image
 
-from aidesign_widgets.libs.textures import (
+from aid_pre.libs.textures import (
     augmentation,
     config_defaults,
     enhancement,
@@ -19,10 +19,10 @@ from aidesign_widgets.libs.textures import (
     preview,
     sources,
 )
-from aidesign_widgets.libs.textures import config as texture_config
-from aidesign_widgets.libs.textures.settings import EnhancementSettings, FilterSettings
+from aid_pre.libs.textures import config as texture_config
+from aid_pre.libs.textures.settings import EnhancementSettings, FilterSettings
 
-_TEST_DATA_PATH = pathlib.Path(__file__).resolve().parents[2] / "aidesign_widgets_default_configs" / "test_data"
+_TEST_DATA_PATH = pathlib.Path(__file__).resolve().parents[2] / "aid_pre_default_configs" / "test_data"
 _SOURCE_PATH = _TEST_DATA_PATH / "texture_sources"
 
 

@@ -6,7 +6,7 @@
 import numpy
 from PIL import Image, ImageFilter
 
-from aidesign_widgets.libs.textures.settings import EnhancementSettings
+from aid_pre.libs.textures.settings import EnhancementSettings
 
 
 def enhance_image(image: Image.Image, enhancement: EnhancementSettings) -> Image.Image:

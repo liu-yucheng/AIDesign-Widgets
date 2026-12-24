@@ -13,8 +13,8 @@ import typing
 import numpy
 from PIL import Image
 
-from aidesign_widgets.libs.textures.features import FragmentFeatures
-from aidesign_widgets.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
+from aid_pre.libs.textures.features import FragmentFeatures
+from aid_pre.libs.textures.settings import SUPPORTED_ROLES, TextureDatasetSettings
 
 
 @dataclasses.dataclass

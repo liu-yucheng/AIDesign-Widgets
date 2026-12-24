@@ -1,4 +1,4 @@
-""" "widgets" command executable."""
+""" "aid-pre" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -6,7 +6,7 @@
 import copy
 import sys
 
-from aidesign_widgets.libs import pack_info
+from aid_pre.libs import pack_info
 
 # Aliases
 
@@ -17,20 +17,20 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "widgets <command> ..."
+brief_usage = "aid-pre <command> ..."
 """Brief usage."""
 
 usage = rf"""
 
 Usage: {brief_usage}
-Help: widgets help
+Help: aid-pre help
 
 """.strip()
 """Usage."""
 
 info = rf"""
 
-AIDesign-Widgets (aidesign-widgets) {pack_info.ver}
+AIDesign-Pre-Modeling (aid-pre) {pack_info.ver}
 {usage}
 
 """.strip()
@@ -73,25 +73,25 @@ def _run_command():
         print(unknown_arg_info.format(command), file=_stderr)
         _exit(1)
     elif command == "help":
-        from aidesign_widgets.exes import widgets_help
+        from aid_pre.exes import aid_pre_help
 
-        widgets_help.argv_copy = argv_copy
-        widgets_help.run()
+        aid_pre_help.argv_copy = argv_copy
+        aid_pre_help.run()
     elif command == "path-name":
-        from aidesign_widgets.exes import widgets_path_name
+        from aid_pre.exes import aid_pre_path_name
 
-        widgets_path_name.argv_copy = argv_copy
-        widgets_path_name.run()
+        aid_pre_path_name.argv_copy = argv_copy
+        aid_pre_path_name.run()
     elif command == "texture-dataset":
-        from aidesign_widgets.exes import widgets_texture_dataset
+        from aid_pre.exes import aid_pre_texture_dataset
 
-        widgets_texture_dataset.argv_copy = argv_copy
-        widgets_texture_dataset.run()
+        aid_pre_texture_dataset.argv_copy = argv_copy
+        aid_pre_texture_dataset.run()
     elif command == "info":
-        from aidesign_widgets.exes import widgets_info
+        from aid_pre.exes import aid_pre_info
 
-        widgets_info.argv_copy = argv_copy
-        widgets_info.run()
+        aid_pre_info.argv_copy = argv_copy
+        aid_pre_info.run()
     else:
         print(unknown_cmd_info.format(command), file=_stderr)
         _exit(1)

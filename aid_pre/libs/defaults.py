@@ -17,12 +17,12 @@ _libs_path = str(_Path(__file__).parent)
 _main_package_path = str(_Path(_libs_path).parent)
 _repo_path = str(_Path(_main_package_path).parent)
 
-default_configs_path = _join(_repo_path, "aidesign_widgets_default_configs")
+default_configs_path = _join(_repo_path, "aid_pre_default_configs")
 """Default configs path."""
 default_app_data_path = _join(default_configs_path, "app_data")
 """Default command configs path."""
 
-app_data_path = _join(_repo_path, "aidesign_widgets_app_data")
+app_data_path = _join(_repo_path, ".aid_pre_appdata")
 """Command configs path."""
 texture_dataset_config_name = "texture_dataset_config.json"
 """"texture-dataset" config name."""
