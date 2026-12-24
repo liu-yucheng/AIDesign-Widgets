@@ -14,10 +14,10 @@ import typing
 import unittest
 
 _TIMEOUT_SECONDS = float(30)
-_TEST_DATA_PATH = pathlib.Path(__file__).resolve().parents[2] / ".aidesign_widgets_test_data"
+_TEST_DATA_PATH = pathlib.Path(__file__).resolve().parents[2] / ".aid_pre_test_data"
 _REPOSITORY_PATH = pathlib.Path(__file__).resolve().parents[2]
-_DEFAULT_DATA_PATH = _REPOSITORY_PATH / "aidesign_widgets_default_configs" / "test_data"
-_APP_DATA_PATH = _REPOSITORY_PATH / "aidesign_widgets_app_data"
+_DEFAULT_DATA_PATH = _REPOSITORY_PATH / "aid_pre_default_configs" / "test_data"
+_APP_DATA_PATH = _REPOSITORY_PATH / ".aid_pre_appdata"
 _TEXTURE_CONFIG_PATH = _APP_DATA_PATH / "texture_dataset_config.json"
 _DEFAULT_TEXTURE_CONFIG_PATH = _DEFAULT_DATA_PATH / "app_data" / "texture_dataset_config.json"
 _BACKUP_TEXTURE_CONFIG_PATH = _TEST_DATA_PATH / "texture_dataset_config_backup.json"
@@ -193,33 +193,33 @@ class _BlackBoxTestCase(unittest.TestCase):
 
 
 class TestWidgetsHelp(_BlackBoxTestCase):
-    """Tests for the "widgets help" command."""
+    """Tests for the "aid-pre help" command."""
 
     def test_norm(self) -> None:
         """Test the normal use case."""
-        timed_out, exit_code, out, _ = self.run_command("widgets help")
+        timed_out, exit_code, out, _ = self.run_command("aid-pre help")
         self.assertFalse(timed_out)
         self.assertEqual(exit_code, 0)
         self.assertIn("texture-dataset", out)
 
 
 class TestWidgetsInfo(_BlackBoxTestCase):
-    """Tests for the "widgets info" command."""
+    """Tests for the "aid-pre info" command."""
 
     def test_norm(self) -> None:
         """Test the normal use case."""
-        timed_out, exit_code, out, _ = self.run_command("widgets info")
+        timed_out, exit_code, out, _ = self.run_command("aid-pre info")
         self.assertFalse(timed_out)
         self.assertEqual(exit_code, 0)
-        self.assertIn("aidesign-widgets", out)
+        self.assertIn("aid-pre", out)
 
 
 class TestWidgetsPathName(_BlackBoxTestCase):
-    """Tests for the "widgets path-name" command."""
+    """Tests for the "aid-pre path-name" command."""
 
     def test_norm(self) -> None:
         """Test the normal use case."""
-        command = f"widgets path-name {_REPOSITORY_PATH}"
+        command = f"aid-pre path-name {_REPOSITORY_PATH}"
         timed_out, exit_code, out, _ = self.run_command(command)
         self.assertFalse(timed_out)
         self.assertEqual(exit_code, 0)
@@ -227,7 +227,7 @@ class TestWidgetsPathName(_BlackBoxTestCase):
 
 
 class TestWidgetsTextureDataset(_BlackBoxTestCase):
-    """Tests for the "widgets texture-dataset" command."""
+    """Tests for the "aid-pre texture-dataset" command."""
 
     def setUp(self) -> None:
         """Set up the test case."""
@@ -247,7 +247,7 @@ class TestWidgetsTextureDataset(_BlackBoxTestCase):
 
     def test_norm(self) -> None:
         """Test the normal use case with multiple monolithic source files."""
-        timed_out, exit_code, _, _ = self.run_command("widgets texture-dataset", "\n")
+        timed_out, exit_code, _, _ = self.run_command("aid-pre texture-dataset", "\n")
         self.assertFalse(timed_out)
         self.assertEqual(exit_code, 0)
 

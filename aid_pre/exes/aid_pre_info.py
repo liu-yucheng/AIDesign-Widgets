@@ -1,4 +1,4 @@
-""" "widgets info" command executable."""
+""" "aid-pre info" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -6,7 +6,7 @@
 import copy
 import sys
 
-from aidesign_widgets.libs import pack_info
+from aid_pre.libs import pack_info
 
 # Aliases
 
@@ -17,20 +17,20 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "widgets info"
+brief_usage = "aid-pre info"
 """Brief usage."""
 
 usage = rf"""
 
 Usage: {brief_usage}
-Help: widgets help
+Help: aid-pre help
 
 """.strip()
 """Usage."""
 
 info = rf"""
 
-AIDesign-Widgets package info:
+AIDesign-Pre-Modeling package info:
     Package name:   {pack_info.pack_name}
     Version:        {pack_info.ver}
     Author:         {pack_info.author}

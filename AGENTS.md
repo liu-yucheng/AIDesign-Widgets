@@ -99,21 +99,21 @@ A subagent that writes one of those languages follows that section of the guide.
 
 ## Repository conventions
 
-- This repository is the AIDesign-Widgets application for texture dataset preprocessing, feature
+- This repository is the AIDesign-Pre-Modeling application for texture dataset preprocessing, feature
   engineering, and augmentation.
-- The Python package is `aidesign_widgets`.
+- The Python package is `aid_pre`.
   It has `exes/` for command executables and `libs/` for reusable libraries.
-- `aidesign_widgets_default_configs/` holds the default app data and test data.
+- `aid_pre_default_configs/` holds the default app data and test data.
 - Manage Python 3.12 dependencies with `uv`.
   Use `uv sync` to create `.venv` and install the package in editable mode.
   Use `uv lock` after a dependency change.
-- Run a command with `uv run widgets <command> ...`.
+- Run a command with `uv run aid-pre <command> ...`.
   The commands are `help`, `info`, `texture-dataset`, and `path-name`.
 - Run the test suite with `uv run pytest`.
   Run the formatting and lint checks with `uv run ruff format .` and `uv run ruff check .`.
 - `docs/` holds the generated project documentation.
 - Do not commit `.venv`.
-  Do not commit the `.aidesign_widgets_test_data/` or `aidesign_widgets_app_data/` folders.
+  Do not commit the `.aid_pre_test_data/` or `.aid_pre_appdata/` folders.
 - `AGENTS.md`, `CLAUDE.md`, and `__styles__/` are tracked in Git.
 - Use `gbu` for the release workflow when the task asks for a release.
 - Never report a result that the output files do not support.
@@ -139,6 +139,6 @@ Do not expand them in every sentence.
 
 1. Run `uv run ruff check .` and fix each failure.
 2. Run `uv run pytest` when the task changes code, configuration, or behavior.
-3. Verify that `uv run widgets help` completes.
+3. Verify that `uv run aid-pre help` completes.
 4. Fix each failure.
 5. Do not hide a failure in a comment.

@@ -13,7 +13,7 @@ _TestLoader = unittest.TestLoader
 _TextTestRunner = unittest.TextTestRunner
 
 _repo_path = str(_Path(__file__).parent)
-_main_package_path = _join(_repo_path, "aidesign_widgets")
+_main_package_path = _join(_repo_path, "aid_pre")
 _tests_path = _join(_main_package_path, "tests")
 
 
