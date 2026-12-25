@@ -6,11 +6,11 @@
 aid_pre/
   __init__.py
   exes/
-    aid_pre.py
-    aid_pre_help.py
-    aid_pre_info.py
-    aid_pre_path_name.py
-    aid_pre_texture_dataset.py
+    __init__.py
+    help.py
+    info.py
+    path_name.py
+    texture_dataset.py
   libs/
     defaults.py
     pack_info.py
@@ -49,10 +49,10 @@ docs/
 
 # Command Layer
 
-`aid_pre/exes/aid_pre.py` is the main command entry point.
+`aid_pre/exes/__init__.py` is the main command entry point.
 It reads the first argument and dispatches to one command executable in `aid_pre/exes/`.
 
-`aid_pre/exes/aid_pre_texture_dataset.py` loads `texture_dataset_config.json` from
+`aid_pre/exes/texture_dataset.py` loads `texture_dataset_config.json` from
 `.aid_pre_appdata/`, displays the configuration, asks for confirmation, runs the texture
 dataset builder, and writes the operation log.
 
