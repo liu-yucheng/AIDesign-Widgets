@@ -49,6 +49,6 @@ Merge the development updates with `gbu merge-dev-updates`.
 Tag the main branch with `gbu tag-main v<major>.<minor>.<patch>`.
 Push the branches and tags with `gbu push-updates`.
 
-The current major version is 3.0.0.
+The current version is 3.1.0.
 
 Do not commit `.venv`, app data, or test data.
